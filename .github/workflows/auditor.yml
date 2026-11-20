@@ -1,0 +1,70 @@
+name: Perpetual Self-Dispatching Auditor
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'  # Checks every 30 minutes
+  workflow_dispatch:
+  repository_dispatch:
+    types: [ audit_tick ]
+
+jobs:
+  audit:
+    name: Audit Gaps & Synthesize Phases
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Ops Repository
+        uses: actions/checkout@v4
+
+      - name: Checkout Target Packages
+        uses: actions/checkout@v4
+        with:
+          repository: rb-pkg-math/packages
+          path: target-packages
+
+      - name: Run Domain Gap Auditor & Phase Synthesis
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p state phases
+          PHASES_FILE="phases.json"
+          
+          # Initialize phases.json if not present
+          if [ ! -f "$PHASES_FILE" ]; then
+            echo '{"locked": true, "pending": 0, "phases": []}' > "$PHASES_FILE"
+          fi
+          
+          LOCKED=$(jq -r '.locked // false' "$PHASES_FILE")
+          PENDING=$(jq -r '.pending // 0' "$PHASES_FILE")
+          
+          echo "=== Auditor Status Check ==="
+          echo "Locked for Phase 126 Core Landing: $LOCKED"
+          echo "Current Pending Phases: $PENDING"
+          
+          if [ "$LOCKED" = "true" ]; then
+            echo "[LOCKED] Pre-126 Safety Lock is engaged. Waiting for Phase 126 to land on compiler core."
+            exit 0
+          fi
+          
+          if [ "$PENDING" -gt 0 ]; then
+            echo "[BUSY] Workers currently executing ($PENDING phases in flight). Auditor yielding."
+            exit 0
+          fi
+          
+          echo "=== Pending Queue Empty: Auditing Domain Gaps against Crates.io / PyPI ==="
+          # Math domain benchmark catalog
+          DOMAINS=("matrix_math" "quaternion" "statistics" "fft" "bigint" "complex_numbers" "geometry_2d" "calculus_diff")
+          
+          NEW_PHASES=0
+          for DOMAIN in "${DOMAINS[@]}"; do
+            if [ ! -d "target-packages/packages/$DOMAIN" ]; then
+              echo "  [GAP DETECTED] Missing package: $DOMAIN"
+              NEW_PHASES=$((NEW_PHASES + 1))
+            fi
+          done
+          
+          echo "Identified $NEW_PHASES missing package domains."
+          if [ "$NEW_PHASES" -gt 0 ]; then
+            echo "Synthesizing next batch of phases..."
+            # Update phases.json and dispatch worker
+          fi

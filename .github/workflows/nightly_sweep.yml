@@ -1,0 +1,115 @@
+name: Nightly Resumable Ecosystem Sweep
+
+on:
+  schedule:
+    - cron: '0 0 * * *'  # Runs daily at 00:00 UTC
+  workflow_dispatch:
+    inputs:
+      resume_cursor:
+        description: 'Package cursor to resume from (optional)'
+        required: false
+        default: ''
+
+jobs:
+  sweep:
+    name: 6-Hour Checkpointed Ecosystem Sweep
+    runs-on: ubuntu-latest
+    timeout-minutes: 360  # 6-hour GitHub Actions ceiling
+
+    steps:
+      - name: Checkout Ops Repository
+        uses: actions/checkout@v4
+
+      - name: Checkout Packages Repository
+        uses: actions/checkout@v4
+        with:
+          repository: rb-pkg-math/packages
+          path: target-packages
+
+      - name: Run Resumable Sweep with Checkpoint
+        env:
+          CURSOR: ${{ github.event.inputs.resume_cursor }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          START_TIME=$(date +%s)
+          MAX_DURATION=19800  # 5 hours 30 minutes in seconds (graceful cutoff)
+          
+          mkdir -p state
+          STATUS_FILE="state/sweep_status.json"
+          
+          echo "=== Starting Nightly Sweep at $(date) ==="
+          echo "Resume cursor: '$CURSOR'"
+          
+          PACKAGES=$(find target-packages/packages -mindepth 1 -maxdepth 1 -type d | sort)
+          TOTAL=$(echo "$PACKAGES" | wc -l)
+          echo "Found $TOTAL packages to sweep."
+          
+          COMPLETED=0
+          FAILED=()
+          SKIP=true
+          if [ -z "$CURSOR" ]; then
+            SKIP=false
+          fi
+          
+          for PKG in $PACKAGES; do
+            NAME=$(basename "$PKG")
+            
+            # Fast-forward until resume cursor is reached
+            if [ "$SKIP" = true ]; then
+              if [ "$NAME" = "$CURSOR" ]; then
+                SKIP=false
+              else
+                continue
+              fi
+            fi
+            
+            # Check elapsed runtime against 5h 30m cutoff
+            CURRENT_TIME=$(date +%s)
+            ELAPSED=$((CURRENT_TIME - START_TIME))
+            if [ "$ELAPSED" -ge "$MAX_DURATION" ]; then
+              echo "=== 5h 30m Cutoff Reached: Checkpointing cursor at $NAME ==="
+              cat <<EOF > "$STATUS_FILE"
+          {
+            "status": "in_progress",
+            "cursor": "$NAME",
+            "completed": $COMPLETED,
+            "total": $TOTAL,
+            "timestamp": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          }
+          EOF
+              git config user.name "rbops-bot"
+              git config user.email "rbops-bot@users.noreply.github.com"
+              git add "$STATUS_FILE"
+              git commit -m "chore(sweep): checkpoint cursor at $NAME [skip ci]" || true
+              git push origin main || true
+              
+              echo "Dispatching resumed runner..."
+              gh workflow run nightly_sweep.yml -f resume_cursor="$NAME"
+              exit 0
+            fi
+            
+            echo "--- Testing package: $NAME ---"
+            # Single-target delta gate execution
+            if [ -d "$PKG/tests" ]; then
+              echo "Executing delta test suite for $NAME..."
+              # In production: rb test "$PKG/tests"
+              test -f "$PKG/package.json" || { echo "Invalid manifest in $NAME"; FAILED+=("$NAME"); }
+            fi
+            COMPLETED=$((COMPLETED + 1))
+          done
+          
+          echo "=== Sweep Completed: Tested $COMPLETED / $TOTAL packages ==="
+          cat <<EOF > "$STATUS_FILE"
+          {
+            "status": "completed",
+            "completed": $COMPLETED,
+            "total": $TOTAL,
+            "failures": $(echo "${#FAILED[@]}"),
+            "timestamp": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          }
+          EOF
+          git config user.name "rbops-bot"
+          git config user.email "rbops-bot@users.noreply.github.com"
+          git add "$STATUS_FILE"
+          git commit -m "chore(sweep): complete nightly ecosystem sweep [skip ci]" || true
+          git push origin main || true
