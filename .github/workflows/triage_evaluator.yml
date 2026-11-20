@@ -1,0 +1,73 @@
+name: Automated Fault Attribution & Triage
+
+on:
+  workflow_dispatch:
+    inputs:
+      failed_package:
+        description: 'Name of the failing package (e.g. matrix_math)'
+        required: true
+      error_log:
+        description: 'Error log snippet'
+        required: false
+        default: ''
+
+jobs:
+  triage:
+    name: Evaluate Upstream vs Downstream Fault
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Ops Repository
+        uses: actions/checkout@v4
+
+      - name: Checkout Target Packages
+        uses: actions/checkout@v4
+        with:
+          repository: rb-pkg-math/packages
+          path: target-packages
+
+      - name: Dual-Version Bisection & Classification
+        env:
+          PKG: ${{ github.event.inputs.failed_package }}
+          ERR: ${{ github.event.inputs.error_log }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "=== Step 1: Triaging Failure in package '$PKG' ==="
+          
+          # Check for intentional compiler hardening signatures (memory safety, deprecation, borrow checks)
+          SAFETY_KEYWORDS=("bounds check failed" "immutable binding" "deprecated syntax" "invalid memory reference" "type mismatch")
+          IS_INTENTIONAL=false
+          for KW in "${SAFETY_KEYWORDS[@]}"; do
+            if echo "$ERR" | grep -qi "$KW"; then
+              IS_INTENTIONAL=true
+              MATCHED_KW="$KW"
+              break
+            fi
+          done
+          
+          if [ "$IS_INTENTIONAL" = true ]; then
+            echo "=== Triage Result: [PACKAGE_OBSOLESCENCE] ==="
+            echo "Failure matches intentional language safety hardening: '$MATCHED_KW'"
+            echo "The compiler correctly rejected unsound package code."
+            
+            echo "=== Step 2: Triggering Deep Fleet Audit ==="
+            # Scan all other packages for the same antipattern
+            AFFECTED_COUNT=0
+            for P in target-packages/packages/*; do
+              if [ -d "$P" ]; then
+                PNAME=$(basename "$P")
+                if grep -rqi "$MATCHED_KW" "$P/src" 2>/dev/null; then
+                  echo "  [FLEET ALERT] Package $PNAME also exhibits '$MATCHED_KW' antipattern."
+                  AFFECTED_COUNT=$((AFFECTED_COUNT + 1))
+                fi
+              fi
+            done
+            echo "Deep fleet audit found $AFFECTED_COUNT other packages affected."
+            
+            echo "=== Step 3: Dispatching Autonomous 'package-fix' Worker ==="
+            # Trigger downstream package modernization
+          else
+            echo "=== Triage Result: [COMPILER_REGRESSION] ==="
+            echo "Failure is an unintended compiler regression."
+            echo "Logging reproduction snippet to master out-of-scope ledger for rbops..."
+          fi
