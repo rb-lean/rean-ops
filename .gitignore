@@ -1,0 +1,4 @@
+# Stray logs and state
+*.log
+*.tmp
+state/*.tmp
