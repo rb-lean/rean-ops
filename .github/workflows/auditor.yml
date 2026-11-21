@@ -57,8 +57,22 @@ jobs:
           
           NEW_PHASES=0
           for DOMAIN in "${DOMAINS[@]}"; do
-            if [ ! -d "target-packages/packages/$DOMAIN" ]; then
-              echo "  [GAP DETECTED] Missing package: $DOMAIN"
+            # Canonical normalization
+            CANONICAL=$(echo "$DOMAIN" | tr '[:upper:]' '[:lower:]' | sed -E 's/[-. ]+/_/g')
+            
+            # Zero-token availability check against global sparse index
+            LEN=${#CANONICAL}
+            if [ "$LEN" -le 2 ]; then PREFIX="$LEN"; elif [ "$LEN" -eq 3 ]; then PREFIX="3/${CANONICAL:0:1}"; else PREFIX="${CANONICAL:0:2}/${CANONICAL:2:2}"; fi
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" "https://raw.githubusercontent.com/authorss81/rb-pkg/main/index/$PREFIX/$CANONICAL.json" || true)
+            
+            if [ "$STATUS" -eq 200 ]; then
+              echo "  [SKIPPED] '$CANONICAL' already exists in global registry."
+              continue
+            fi
+            
+            # Check local target-packages
+            if [ ! -d "target-packages/packages/$CANONICAL" ]; then
+              echo "  [GAP DETECTED] Missing package: $CANONICAL (available in global index)"
               NEW_PHASES=$((NEW_PHASES + 1))
             fi
           done
