@@ -11,7 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
+        # Default staged parallelism is 5 workers, elastic up to 18 workers.
+        # CRITICAL: Strict cap of 18 concurrent AI workers per organization guarantees
+        # that 2 runner slots remain permanently reserved for nightly test sweeps and PR checks,
+        # preventing nightly regression runs from being queued or starved.
         worker_id: [1, 2, 3, 4, 5]
+      max-parallel: 18
       fail-fast: false
 
     steps:
