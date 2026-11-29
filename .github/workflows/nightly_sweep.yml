@@ -23,7 +23,7 @@ jobs:
       - name: Checkout Packages Repository
         uses: actions/checkout@v4
         with:
-          repository: rb-pkg-math/packages
+          repository: rb-lean/rean
           path: target-packages
 
       - name: Run Resumable Sweep with Checkpoint

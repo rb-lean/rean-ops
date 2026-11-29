@@ -1,4 +1,4 @@
-name: rb-pkg-math Smoke Test
+name: rb-lean Smoke Test
 
 on:
   workflow_dispatch:
@@ -64,7 +64,7 @@ jobs:
       - name: Clone Code Target & Verify Delta Test Structure
         run: |
           echo "=== Step 3: Package Target Repository Verification ==="
-          git clone https://github.com/rb-pkg-math/packages.git target-packages
+          git clone https://github.com/rb-lean/rean.git target-packages
           cd target-packages
           
           echo "Checking package manifest schema..."

@@ -23,7 +23,7 @@ jobs:
       - name: Checkout Target Packages
         uses: actions/checkout@v4
         with:
-          repository: rb-pkg-math/packages
+          repository: rb-lean/rean
           path: target-packages
 
       - name: Dual-Version Bisection & Classification
