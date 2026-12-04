@@ -70,12 +70,5 @@
       "attempts": 0,
       "reopened_count": 0
     }
-  ],
-  "summary": {
-    "total": 5,
-    "completed": 1,
-    "pending": 4,
-    "in_progress": 0,
-    "blocked": 0
-  }
+  ]
 }
