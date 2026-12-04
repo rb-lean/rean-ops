@@ -1,8 +1,8 @@
 {
   "target": "rb-lean/rean",
   "category": "formal_math",
-  "locked": true,
-  "lock_reason": "Waiting for Phase 126 landing on authorss81/redblue/main",
+  "locked": false,
+  "lock_reason": "Unlocked at Redblue core v0.4.0 (Phases 001-135 complete on main).",
   "pending": 0,
   "completed": 0,
   "phases": []
