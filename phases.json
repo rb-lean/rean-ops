@@ -15,7 +15,7 @@
       "accept": [
         "ops-core/verify.sh sqrt2_irrational exits 0"
       ],
-      "status": "pending",
+      "status": "completed",
       "timeout_min": 90
     },
     {
@@ -62,5 +62,12 @@
       "status": "pending",
       "timeout_min": 120
     }
-  ]
+  ],
+  "summary": {
+    "total": 5,
+    "completed": 1,
+    "pending": 4,
+    "in_progress": 0,
+    "blocked": 0
+  }
 }
