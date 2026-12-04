@@ -1,4 +1,13 @@
-# Stray logs and state
+# Runtime logs & scratch
+logs/
+phases/*.tmp*
+state/tmp*
+target/
+target-repo/
+target-packages/
+rb-pkg/
+work-*.patch
 *.log
 *.tmp
-state/*.tmp
+.DS_Store
+Thumbs.db

@@ -1,9 +1,66 @@
 {
+  "project": "rb-lean",
   "target": "rb-lean/rean",
   "category": "formal_math",
   "locked": false,
-  "lock_reason": "Unlocked at Redblue core v0.4.0 (Phases 001-135 complete on main).",
-  "pending": 0,
+  "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
+  "pending": 5,
   "completed": 0,
-  "phases": []
+  "phases": [
+    {
+      "id": "rean-001",
+      "component": "sqrt2_irrational",
+      "title": "Translate & Soundness-Audit Theorem: Irrationality of sqrt(2)",
+      "goal": "Add theorems/sqrt2_irrational.rb + modules/Sqrt2Irrational.rb mirroring Lean 4 Mathlib proof structure and verify in tests/run.rb.",
+      "accept": [
+        "ops-core/verify.sh sqrt2_irrational exits 0"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-002",
+      "component": "pigeonhole",
+      "title": "Translate & Soundness-Audit Theorem: Finite Pigeonhole Principle",
+      "goal": "Add theorems/pigeonhole.rb + modules/Pigeonhole.rb with AST roundtrip verification.",
+      "accept": [
+        "ops-core/verify.sh pigeonhole exits 0"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-003",
+      "component": "fermat_little",
+      "title": "Translate & Soundness-Audit Theorem: Fermat's Little Theorem",
+      "goal": "Add theorems/fermat_little.rb + modules/FermatLittle.rb and expand verifier invariants.",
+      "accept": [
+        "ops-core/verify.sh fermat_little exits 0"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-004",
+      "component": "cantor_diagonal",
+      "title": "Translate & Soundness-Audit Theorem: Cantor's Theorem (Cardinality)",
+      "goal": "Add theorems/cantor_diagonal.rb + modules/CantorDiagonal.rb with natural-English goal steps.",
+      "accept": [
+        "ops-core/verify.sh cantor_diagonal exits 0"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-005",
+      "component": "lean_infotree",
+      "title": "Lean 4 InfoTree JSON Goal-State Extractor & Plain-English Formatter",
+      "goal": "Extend src/ast.rb and src/translator.rb to map Lean 4 InfoTree tactic goals to structured Redblue prose blocks.",
+      "accept": [
+        "ops-core/verify.sh lean_infotree exits 0"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    }
+  ]
 }

@@ -1,55 +1,27 @@
 #!/usr/bin/env bash
 # =============================================================================
-# ops-core/verify.sh — Rean Single-Target Delta Testing Gate
-# Usage: ops-core/verify.sh <target_component> [repo_path]
+# ops-core/verify.sh — Rean Verification Gate
+# Usage: ops-core/verify.sh <component> [target_repo]
 # =============================================================================
 
 set -euo pipefail
 
 TARGET="${1:-all}"
-REAN_DIR="${2:-../rean}"
+REAN_DIR="${2:-../target-repo}"
 
 echo "=== Rean Delta Gate: $TARGET ==="
+[ -d "$REAN_DIR" ] || { echo "[FAIL] Missing rean repo at $REAN_DIR" >&2; exit 2; }
+[ -f "$REAN_DIR/rb.toml" ] || { echo "[FAIL] Missing rb.toml" >&2; exit 3; }
 
-if [ ! -d "$REAN_DIR" ]; then
-    echo "[FAIL] Target repository directory not found at $REAN_DIR" >&2
-    exit 2
-fi
+RB_BIN="$(command -v rb || true)"
+[ -n "$RB_BIN" ] || { echo "[FAIL] 'rb' compiler binary not found on PATH" >&2; exit 4; }
 
-# 1. Manifest Validation
-if [ ! -f "$REAN_DIR/rb.toml" ]; then
-    echo "[FAIL] Missing rb.toml package manifest" >&2
-    exit 3
-fi
-
-# 2. Source & Test Validation
-if [ ! -d "$REAN_DIR/src" ] && [ ! -d "$REAN_DIR/modules" ]; then
-    echo "[FAIL] Rean must contain src/ or modules/ directory" >&2
-    exit 4
-fi
-
-# 3. Test Runner Execution
-TEST_RUNNER="$REAN_DIR/run_tests.rb"
-if [ ! -f "$TEST_RUNNER" ]; then
-    TEST_RUNNER="$REAN_DIR/tests/run.rb"
-fi
-
-if [ ! -f "$TEST_RUNNER" ]; then
-    echo "[FAIL] No executable test runner found in $REAN_DIR" >&2
+if [ -f "$REAN_DIR/run_tests.rb" ]; then
+    (cd "$REAN_DIR" && "$RB_BIN" run run_tests.rb)
+elif [ -f "$REAN_DIR/tests/run.rb" ]; then
+    (cd "$REAN_DIR" && "$RB_BIN" run tests/run.rb)
+else
+    echo "[FAIL] No test entrypoint (run_tests.rb or tests/run.rb) found." >&2
     exit 5
 fi
-
-# Execute with Redblue compiler
-if command -v rb >/dev/null 2>&1; then
-    (cd "$REAN_DIR" && rb run "$(basename "$TEST_RUNNER")")
-elif [ -f "../../redblue/target/release/rb" ]; then
-    (cd "$REAN_DIR" && "../../redblue/target/release/rb" run "$(basename "$TEST_RUNNER")")
-elif [ -f "../../redblue/target/debug/rb" ]; then
-    (cd "$REAN_DIR" && "../../redblue/target/debug/rb" run "$(basename "$TEST_RUNNER")")
-else
-    echo "[WARN] Native 'rb' compiler not found on PATH. Checking syntax via cargo..."
-    cargo check --quiet || true
-fi
-
-echo "[PASS] Rean component '$TARGET' passed delta verification gate."
-exit 0
+echo "[PASS] Rean component '$TARGET' passed verification gate."

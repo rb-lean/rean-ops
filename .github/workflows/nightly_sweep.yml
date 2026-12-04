@@ -2,114 +2,88 @@ name: Nightly Resumable Ecosystem Sweep
 
 on:
   schedule:
-    - cron: '0 0 * * *'  # Runs daily at 00:00 UTC
+    - cron: '0 0 * * *'
   workflow_dispatch:
     inputs:
       resume_cursor:
-        description: 'Package cursor to resume from (optional)'
+        description: "Target cursor to resume from (optional)"
         required: false
-        default: ''
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
 
 jobs:
   sweep:
-    name: 6-Hour Checkpointed Ecosystem Sweep
+    name: 6-Hour Checkpointed Ecosystem Sweep (rb-lean/rean-ops)
     runs-on: ubuntu-latest
-    timeout-minutes: 360  # 6-hour GitHub Actions ceiling
+    timeout-minutes: 360
 
     steps:
       - name: Checkout Ops Repository
         uses: actions/checkout@v4
 
-      - name: Checkout Packages Repository
+      - name: Checkout Target Repository (rb-lean/rean)
         uses: actions/checkout@v4
         with:
           repository: rb-lean/rean
-          path: target-packages
+          path: target-repo
+
+      - name: Install Prebuilt Redblue Compiler (`rb`)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sudo mkdir -p /usr/local/bin
+          if gh release download --repo authorss81/redblue --pattern "rb" --dir /tmp --clobber 2>/dev/null; then
+            sudo mv /tmp/rb /usr/local/bin/rb
+            sudo chmod +x /usr/local/bin/rb
+            rb version
+          else
+            git clone --depth 1 https://github.com/authorss81/redblue.git /tmp/redblue-src
+            cargo build --release --manifest-path /tmp/redblue-src/Cargo.toml --bin rb
+            sudo cp /tmp/redblue-src/target/release/rb /usr/local/bin/rb
+            sudo chmod +x /usr/local/bin/rb
+          fi
 
       - name: Run Resumable Sweep with Checkpoint
         env:
           CURSOR: ${{ github.event.inputs.resume_cursor }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          chmod +x ops-core/verify.sh
           START_TIME=$(date +%s)
-          MAX_DURATION=19800  # 5 hours 30 minutes in seconds (graceful cutoff)
-          
+          MAX_DURATION=19800
           mkdir -p state
           STATUS_FILE="state/sweep_status.json"
-          
-          echo "=== Starting Nightly Sweep at $(date) ==="
-          echo "Resume cursor: '$CURSOR'"
-          
-          PACKAGES=$(find target-packages/packages -mindepth 1 -maxdepth 1 -type d | sort)
-          TOTAL=$(echo "$PACKAGES" | wc -l)
-          echo "Found $TOTAL packages to sweep."
-          
-          COMPLETED=0
+          echo "=== Starting Nightly Sweep for rb-lean/rean at $(date) ==="
+          echo "Running repository-level verification for rb-lean/rean..."
           FAILED=()
-          SKIP=true
-          if [ -z "$CURSOR" ]; then
-            SKIP=false
+          COMPLETED=0
+          if [ "rean" = "rbos" ]; then
+            for tf in target-repo/sim/tests/*.rb; do
+              [ -f "$tf" ] || continue
+              NAME=$(basename "$tf" .rb)
+              echo "--- Verifying $NAME ---"
+              rb test "$tf" || rb run "$tf" || FAILED+=("$NAME")
+              COMPLETED=$((COMPLETED + 1))
+            done
+          elif [ "rean" = "rean" ]; then
+            ops-core/verify.sh "all" target-repo || FAILED+=("rean")
+            COMPLETED=1
           fi
-          
-          for PKG in $PACKAGES; do
-            NAME=$(basename "$PKG")
-            
-            # Fast-forward until resume cursor is reached
-            if [ "$SKIP" = true ]; then
-              if [ "$NAME" = "$CURSOR" ]; then
-                SKIP=false
-              else
-                continue
-              fi
-            fi
-            
-            # Check elapsed runtime against 5h 30m cutoff
-            CURRENT_TIME=$(date +%s)
-            ELAPSED=$((CURRENT_TIME - START_TIME))
-            if [ "$ELAPSED" -ge "$MAX_DURATION" ]; then
-              echo "=== 5h 30m Cutoff Reached: Checkpointing cursor at $NAME ==="
-              cat <<EOF > "$STATUS_FILE"
-          {
-            "status": "in_progress",
-            "cursor": "$NAME",
-            "completed": $COMPLETED,
-            "total": $TOTAL,
-            "timestamp": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          }
-          EOF
-              git config user.name "rbops-bot"
-              git config user.email "rbops-bot@users.noreply.github.com"
-              git add "$STATUS_FILE"
-              git commit -m "chore(sweep): checkpoint cursor at $NAME [skip ci]" || true
-              git push origin main || true
-              
-              echo "Dispatching resumed runner..."
-              gh workflow run nightly_sweep.yml -f resume_cursor="$NAME"
-              exit 0
-            fi
-            
-            echo "--- Testing package: $NAME ---"
-            # Single-target delta gate execution
-            if [ -d "$PKG/tests" ]; then
-              echo "Executing delta test suite for $NAME..."
-              # In production: rb test "$PKG/tests"
-              test -f "$PKG/package.json" || { echo "Invalid manifest in $NAME"; FAILED+=("$NAME"); }
-            fi
-            COMPLETED=$((COMPLETED + 1))
-          done
-          
-          echo "=== Sweep Completed: Tested $COMPLETED / $TOTAL packages ==="
           cat <<EOF > "$STATUS_FILE"
           {
             "status": "completed",
+            "cursor": "",
             "completed": $COMPLETED,
-            "total": $TOTAL,
-            "failures": $(echo "${#FAILED[@]}"),
+            "failed_count": ${#FAILED[@]},
             "timestamp": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           }
           EOF
           git config user.name "rbops-bot"
           git config user.email "rbops-bot@users.noreply.github.com"
           git add "$STATUS_FILE"
-          git commit -m "chore(sweep): complete nightly ecosystem sweep [skip ci]" || true
+          git commit -m "chore(sweep): complete nightly verification sweep [skip ci]" || true
           git push origin main || true
+          [ "${#FAILED[@]}" -eq 0 ] || { echo "Failures: ${FAILED[*]}"; exit 1; }

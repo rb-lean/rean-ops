@@ -1,12 +1,10 @@
 # rb-lean/rean-ops
 
-Autonomous Ops Orchestrator for the **Rean: Lean 4 $\leftrightarrow$ Redblue Plain-English Mathematical Bridge** (`rb-lean/rean`).
+Autonomous orchestrator for [`rb-lean/rean`](https://github.com/rb-lean/rean) (Lean 4 <-> Redblue Mathematical Bridge).
 
-## Capabilities & Architecture
-- **Target Repository**: [`rb-lean/rean`](https://github.com/rb-lean/rean)
-- **Engine Inheritance**: Cloned from `rb-pkg-ops` with proven core dispatcher (`dispatch.sh`, `verify.sh`, 3 review rounds, 3 fix rounds).
-- **Concurrency**: 5-way parallel workers (strictly capped at 18 runners max per org, reserving 2 permanent CI slots for nightly sweeps and PRs).
-- **Key Rotation**: Pinned to organization-level secrets `OPENCODE_KEY_1` through `OPENCODE_KEY_5` with automatic HTTP 429 failover.
-- **Single-Target Gates**: Delta testing runs exclusively on modified theorems or translator components, completing in 1–2 seconds.
-- **Lease Locking**: Decentralized atomic branch leases in `authorss81/rb-pkg/leases/` prevent worker collisions.
-- **Pre-126 Staging**: Workers remain locked (`pending == 0`) until Phase 126 lands on `authorss81/redblue/main`.
+## Workflows
+- `.github/workflows/worker.yml`: Up to 18 parallel OpenCode workers (2 reserved CI slots), executing `ops-core/dispatch.sh`.
+- `.github/workflows/auditor.yml`: Automated domain gap auditor replenishing `phases.json`.
+- `.github/workflows/nightly_sweep.yml`: Resumable 6-hour single-target delta sweep with cursor checkpointing.
+- `.github/workflows/smoke_test.yml` & `smoke_parallel.yml`: Preflight validation for secrets, `phases.json`, and `rb` release tooling.
+- `.github/workflows/triage_evaluator.yml`: Automated compiler regression vs. downstream obsolescence attribution.
