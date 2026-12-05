@@ -5,7 +5,7 @@
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
   "pending": 0,
-  "completed": 9,
+  "completed": 5,
   "phases": [
     {
       "id": "rean-001",
@@ -67,58 +67,6 @@
       ],
       "status": "completed",
       "timeout_min": 120,
-      "attempts": 0,
-      "reopened_count": 0
-    },
-    {
-      "id": "rean-006",
-      "component": "binomial_theorem",
-      "title": "Translate & Soundness-Audit Theorem: Binomial Expansion Identity",
-      "goal": "Add theorems/binomial_theorem.rb and modules/ entry passing verifier invariants",
-      "accept": [
-        "ops-core/verify.sh binomial_theorem exits 0"
-      ],
-      "status": "completed",
-      "timeout_min": 90,
-      "attempts": 0,
-      "reopened_count": 0
-    },
-    {
-      "id": "rean-007",
-      "component": "cauchy_schwarz",
-      "title": "Translate & Soundness-Audit Theorem: Cauchy-Schwarz Inequality",
-      "goal": "Add theorems/cauchy_schwarz.rb and modules/ entry passing verifier invariants",
-      "accept": [
-        "ops-core/verify.sh cauchy_schwarz exits 0"
-      ],
-      "status": "completed",
-      "timeout_min": 90,
-      "attempts": 0,
-      "reopened_count": 0
-    },
-    {
-      "id": "rean-008",
-      "component": "chinese_remainder",
-      "title": "Translate & Soundness-Audit Theorem: Chinese Remainder Theorem",
-      "goal": "Add theorems/chinese_remainder.rb and modules/ entry passing verifier invariants",
-      "accept": [
-        "ops-core/verify.sh chinese_remainder exits 0"
-      ],
-      "status": "completed",
-      "timeout_min": 90,
-      "attempts": 0,
-      "reopened_count": 0
-    },
-    {
-      "id": "rean-009",
-      "component": "lagrange_theorem",
-      "title": "Translate & Soundness-Audit Theorem: Lagrange Subgroup Index Theorem",
-      "goal": "Add theorems/lagrange_theorem.rb and modules/ entry passing verifier invariants",
-      "accept": [
-        "ops-core/verify.sh lagrange_theorem exits 0"
-      ],
-      "status": "completed",
-      "timeout_min": 90,
       "attempts": 0,
       "reopened_count": 0
     }
