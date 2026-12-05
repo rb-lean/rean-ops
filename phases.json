@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 0,
+  "pending": 1,
   "completed": 8,
   "phases": [
     {
@@ -108,6 +108,17 @@
       "timeout_min": 90,
       "attempts": 0,
       "reopened_count": 0
+    },
+    {
+      "id": "rean-009",
+      "component": "lagrange_theorem",
+      "title": "Translate & Soundness-Audit Theorem: Lagrange Subgroup Index Theorem",
+      "goal": "Add theorems/lagrange_theorem.rb and modules/ entry passing verifier invariants",
+      "accept": [
+        "ops-core/verify.sh lagrange_theorem exits 0"
+      ],
+      "status": "pending",
+      "timeout_min": 90
     }
   ]
 }
