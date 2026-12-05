@@ -4,8 +4,8 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 2,
-  "completed": 6,
+  "pending": 1,
+  "completed": 7,
   "phases": [
     {
       "id": "rean-001",
@@ -102,8 +102,10 @@
       "accept": [
         "ops-core/verify.sh chinese_remainder exits 0"
       ],
-      "status": "pending",
-      "timeout_min": 90
+      "status": "completed",
+      "timeout_min": 90,
+      "attempts": 0,
+      "reopened_count": 0
     }
   ]
 }
