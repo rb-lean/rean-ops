@@ -152,6 +152,21 @@ jobs:
           "$HOME/.opencode/bin/opencode" --version
           echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
 
+      - name: Cache Lean 4 Toolchain (elan)
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: elan-lean4-stable-${{ runner.os }}
+
+      - name: Install Real Lean 4 Toolchain (elan + lean4:stable)
+        run: |
+          if ! command -v lean >/dev/null 2>&1 && [ ! -x "$HOME/.elan/bin/lean" ]; then
+            curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:stable
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+
+
       - name: Configure Global OpenCode Permissions
         run: |
           mkdir -p "$HOME/.config/opencode"
