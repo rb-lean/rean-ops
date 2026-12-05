@@ -4,8 +4,8 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 3,
-  "completed": 5,
+  "pending": 2,
+  "completed": 6,
   "phases": [
     {
       "id": "rean-001",
@@ -78,8 +78,10 @@
       "accept": [
         "ops-core/verify.sh binomial_theorem exits 0"
       ],
-      "status": "pending",
-      "timeout_min": 90
+      "status": "completed",
+      "timeout_min": 90,
+      "attempts": 0,
+      "reopened_count": 0
     },
     {
       "id": "rean-007",
