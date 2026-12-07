@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 17,
+  "pending": 22,
   "completed": 10,
   "phases": [
     {
@@ -424,6 +424,76 @@
         "lean/cassini_identity.lean compiles with no sorry and proves Cassini's identity",
         "modules/ translator points cassini_identity to the correct Fibonacci theorem and module",
         "ops-core/verify.sh --component cassini_identity exits 0"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-031",
+      "component": "gcd_lcm_product",
+      "title": "GCD-LCM Product Identity",
+      "goal": "Statement: for all a b : Nat, Nat.gcd a b * Nat.lcm a b = a * b, including the boundary cases a = 0 or b = 0. Proof strategy in lean/gcd_lcm_product.lean: define Nat.lcm a b as a * b / Nat.gcd a b (or reuse the core definition if present), prove Nat.gcd a b divides a * b, use Nat.div_mul_cancel to obtain gcd * (a*b/gcd) = a*b, and handle zero divisors separately; optionally derive the coprime corollary gcd = 1 -> lcm = a*b. Mirror the gcd/lcm terms and the multiplication equality in modules/GcdLcmProduct.rb with explicit divisibility and cancellation steps in plain English.",
+      "accept": [
+        "ops-core/verify.sh gcd_lcm_product exits 0",
+        "ops-core/verify.sh gcd_lcm_product exits 0",
+        "lean/gcd_lcm_product.lean compiles with no sorry/admit and proves the full Nat identity including zero cases",
+        "theorems/gcd_lcm_product.rb and modules/GcdLcmProduct.rb round-trip the gcd, lcm, and product terms in tests/run.rb"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-032",
+      "component": "euler_theorem",
+      "title": "Euler's Theorem for Modular Exponentiation",
+      "goal": "Statement: for all a n : Nat with Nat.Coprime a n and 0 < n, Nat.ModEq n (a ^ Nat.totient n) 1, generalizing Fermat's little theorem. Proof strategy in lean/euler_theorem.lean: define the reduced residue list as the elements of List.range n filtered by Nat.Coprime (a+1) n, show multiplication by a permutes this list modulo n, multiply all residues to get a^(totient n) * P = P (mod n), and cancel P using the coprime product being coprime to n; derive the totient cardinality from the filter length. Mirror the coprime hypothesis, the totient exponent, and the ModEq conclusion in modules/EulerTheorem.rb with the residue-permutation argument spelled out step by step.",
+      "accept": [
+        "ops-core/verify.sh euler_theorem exits 0",
+        "ops-core/verify.sh euler_theorem exits 0",
+        "lean/euler_theorem.lean compiles with no sorry/admit and proves Nat.ModEq n (a ^ Nat.totient n) 1 from Nat.Coprime a n",
+        "theorems/euler_theorem.rb and modules/EulerTheorem.rb preserve the coprimality hypothesis and the modular exponentiation statement"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-033",
+      "component": "pascal_identity",
+      "title": "Pascal's Binomial Coefficient Identity",
+      "goal": "Statement: for all n k : Nat, Nat.choose (n + 1) (k + 1) = Nat.choose n k + Nat.choose n (k + 1), with the boundary convention Nat.choose n k = 0 when k > n. Proof strategy in lean/pascal_identity.lean: unfold Nat.choose via its recursive or factorial definition, split on whether k < n, and use arithmetic rewriting of factorials and binomial quotients; alternatively prove it directly by the combinatorial subset argument using the recursive definition Nat.choose (n+1) (k+1) = Nat.choose n k + Nat.choose n (k+1). Mirror the choose terms and the additive recurrence in modules/PascalIdentity.rb, preserving the natural-number subtraction conventions and explaining the boundary cases.",
+      "accept": [
+        "ops-core/verify.sh pascal_identity exits 0",
+        "ops-core/verify.sh pascal_identity exits 0",
+        "lean/pascal_identity.lean compiles with no sorry/admit and proves the recurrence for all n and k including out-of-range k",
+        "theorems/pascal_identity.rb and modules/PascalIdentity.rb round-trip the three Nat.choose applications and the equality"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-034",
+      "component": "fibonacci_sum",
+      "title": "Sum of the First n Fibonacci Numbers",
+      "goal": "Statement: for all n : Nat, the sum of fib 0 through fib (n-1) equals fib (n+1) - 1 (equivalently, summing the first n terms gives fib (n+1) - 1 with fib 0 = 0 and fib 1 = 1). Proof strategy in lean/fibonacci_sum.lean: define fib by the standard recursion fib 0 = 0, fib 1 = 1, fib (n+2) = fib (n+1) + fib n; prove the closed form by induction on n using the recurrence, with the base case n = 0 giving 0 = fib 1 - 1 and the step adding fib n to both sides; handle Nat subtraction with an auxiliary lemma that 1 <= fib (n+2). Mirror the recursive fib definition, the list sum, and the closed-form subtraction in modules/FibonacciSum.rb with induction-step explanations.",
+      "accept": [
+        "ops-core/verify.sh fibonacci_sum exits 0",
+        "ops-core/verify.sh fibonacci_sum exits 0",
+        "lean/fibonacci_sum.lean compiles with no sorry/admit and proves the finite-sum closed form for every n",
+        "theorems/fibonacci_sum.rb and modules/FibonacciSum.rb preserve the recursive definition, sum range, and fib (n+1) - 1 conclusion"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-035",
+      "component": "sqrt_prime_irrational",
+      "title": "Irrationality of the Square Root of a Prime",
+      "goal": "Statement: for every prime p, there are no positive naturals a b with a*a = p*b*b, i.e. sqrt p is irrational; equivalently Nat.Prime p -> \u00ac \u2203 a b : Nat, 0 < b \u2227 a*a = p*b*b after reducing a/b to lowest terms. Proof strategy in lean/sqrt_prime_irrational.lean: assume a*a = p*b*b with Nat.Coprime a b via gcd normalization; from p | a*a and Nat.Prime p deduce p | a using Euclid's lemma for primes; write a = p*c, substitute to get p*p*c*c = p*b*b, cancel p to obtain p | b*b, apply primality again to get p | b; then p divides both a and b, contradicting Nat.Coprime a b unless p = 1, which primality excludes. Mirror the prime hypothesis, the divisibility chain, and the coprimality contradiction in modules/SqrtPrimeIrrational.rb.",
+      "accept": [
+        "ops-core/verify.sh sqrt_prime_irrational exits 0",
+        "ops-core/verify.sh sqrt_prime_irrational exits 0",
+        "lean/sqrt_prime_irrational.lean compiles with no sorry/admit and proves the no-solution statement for every Nat.Prime p",
+        "theorems/sqrt_prime_irrational.rb and modules/SqrtPrimeIrrational.rb preserve the prime hypothesis and the a*a = p*b*b equation with the coprimality reduction"
       ],
       "status": "pending",
       "timeout_min": 90
