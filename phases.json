@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 7,
+  "pending": 8,
   "completed": 12,
   "phases": [
     {
@@ -551,6 +551,20 @@
       "timeout_min": 90,
       "claimed_by": "worker-8",
       "claimed_at": "2026-12-07T22:12:29Z"
+    },
+    {
+      "id": "rean-037",
+      "component": "am_gm_two",
+      "title": "AM-GM Inequality for Two Nonnegative Reals",
+      "goal": "In lean/am_gm_two.lean, formalize and prove that for all a b : \u211d, 0 \u2264 a \u2192 0 \u2264 b \u2192 2 * Real.sqrt (a * b) \u2264 a + b, with equality iff a = b. Proof strategy: reduce to (Real.sqrt a - Real.sqrt b)^2 \u2265 0, use Real.sq_sqrt and ring/nlinarith. Add modules/am_gm_two_translator.py exposing the Lean statement as a structured Redblue theorem record.",
+      "accept": [
+        "ops-core/verify.sh am_gm_two exits 0",
+        "lean/am_gm_two.lean compiles with no sorry and exports am_gm_two",
+        "modules/am_gm_two_translator.py emits a Redblue theorem whose statement matches the Lean signature",
+        "Equality case a = b is proved and checked by a Lean example"
+      ],
+      "status": "pending",
+      "timeout_min": 90
     }
   ]
 }
