@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 16,
+  "pending": 17,
   "completed": 10,
   "phases": [
     {
@@ -410,6 +410,20 @@
         "lean/mobius_inversion.lean compiles and the inversion theorem is sorry-free",
         "M\u00f6bius function is defined and sum_{d|n} mu(d) = if n=1 then 1 else 0 is proven",
         "modules/ translator exposes divisors and Dirichlet convolution utilities used by Rean"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-030",
+      "component": "cassini_identity",
+      "title": "Cassini's Fibonacci Identity",
+      "goal": "Define the Fibonacci sequence and prove Cassini's identity F(n+1) * F(n-1) - F(n)^2 = (-1)^n for all natural n by induction using the Fibonacci recurrence; place the definition and theorem in lean/cassini_identity.lean and register the component in the modules/ translator.",
+      "accept": [
+        "ops-core/verify.sh cassini_identity exits 0",
+        "lean/cassini_identity.lean compiles with no sorry and proves Cassini's identity",
+        "modules/ translator points cassini_identity to the correct Fibonacci theorem and module",
+        "ops-core/verify.sh --component cassini_identity exits 0"
       ],
       "status": "pending",
       "timeout_min": 90
