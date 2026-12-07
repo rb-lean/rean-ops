@@ -5,7 +5,7 @@
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
   "pending": 7,
-  "completed": 11,
+  "completed": 12,
   "phases": [
     {
       "id": "rean-001",
@@ -511,10 +511,10 @@
         "lean/fibonacci_sum.lean compiles with no sorry/admit and proves the finite-sum closed form for every n",
         "theorems/fibonacci_sum.rb and modules/FibonacciSum.rb preserve the recursive definition, sum range, and fib (n+1) - 1 conclusion"
       ],
-      "status": "in_progress",
+      "status": "completed",
       "timeout_min": 90,
-      "claimed_by": "worker-16",
-      "claimed_at": "2026-12-07T21:50:45Z"
+      "attempts": 0,
+      "reopened_count": 0
     },
     {
       "id": "rean-035",
