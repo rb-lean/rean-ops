@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 5,
+  "pending": 4,
   "completed": 9,
   "phases": [
     {
@@ -175,8 +175,10 @@
         "ops-core/verify.sh wilson_theorem exits 0",
         "theorems/wilson_theorem.rb and modules/WilsonTheorem.rb preserve the 1 < p hypothesis and Nat.ModEq statement"
       ],
-      "status": "pending",
-      "timeout_min": 90
+      "status": "in_progress",
+      "timeout_min": 90,
+      "claimed_by": "worker-4",
+      "claimed_at": "2026-12-07T16:19:20Z"
     },
     {
       "id": "rean-014",
