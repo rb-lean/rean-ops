@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 10,
+  "pending": 11,
   "completed": 12,
   "phases": [
     {
@@ -219,12 +219,10 @@
         "modules/ translator maps the theorem to a Redblue lemma with the same statement and passes verification",
         "ops-core/verify.sh returns exit code 0 for this component"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-2",
-      "claimed_at": "2026-12-07T23:20:28Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-016",
