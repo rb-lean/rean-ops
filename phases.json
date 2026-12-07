@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 3,
+  "pending": 2,
   "completed": 9,
   "phases": [
     {
@@ -161,8 +161,10 @@
         "ops-core/verify.sh bezout_identity exits 0",
         "theorems/bezout_identity.rb and modules/BezoutIdentity.rb round-trip the exists-forall structure and Int coefficient types"
       ],
-      "status": "pending",
-      "timeout_min": 90
+      "status": "in_progress",
+      "timeout_min": 90,
+      "claimed_by": "worker-12",
+      "claimed_at": "2026-12-07T16:19:25Z"
     },
     {
       "id": "rean-013",
