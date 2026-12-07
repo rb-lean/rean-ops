@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 0,
+  "pending": 5,
   "completed": 9,
   "phases": [
     {
@@ -201,6 +201,76 @@
       "timeout_min": 90,
       "claimed_by": "worker-16",
       "claimed_at": "2026-12-07T16:19:23Z"
+    },
+    {
+      "id": "rean-015",
+      "component": "infinitude_of_primes",
+      "title": "Euclid's Infinitude of Primes",
+      "goal": "Formalize in lean/infinitude_of_primes.lean that for every natural n there exists a prime p > n, using a Redblue module in modules/ that constructs the product of primes up to n plus one and proves it has a prime divisor exceeding n. Proof strategy: assume finitely many primes, take their product P, show P+1 has a prime factor not in the list, deriving contradiction.",
+      "accept": [
+        "ops-core/verify.sh infinitude_of_primes exits 0",
+        "lean/infinitude_of_primes.lean compiles with no sorry and proves `\u2200 n, \u2203 p, n < p \u2227 Nat.Prime p`",
+        "modules/ translator maps the theorem to a Redblue lemma with the same statement and passes verification",
+        "ops-core/verify.sh returns exit code 0 for this component"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-016",
+      "component": "nicomachus_sum_cubes",
+      "title": "Nicomachus's Theorem (Sum of Cubes)",
+      "goal": "Formalize in lean/nicomachus_sum_cubes.lean that the sum of the first n cubes equals the square of the sum of the first n naturals: `(\u2211 i in range n, i^3) = (\u2211 i in range n, i)^2`. Proof strategy: induction on n using the closed form n(n+1)/2 for the triangular number, with algebraic simplification in the inductive step.",
+      "accept": [
+        "ops-core/verify.sh nicomachus_sum_cubes exits 0",
+        "lean/nicomachus_sum_cubes.lean proves the identity for all n using induction with no sorry",
+        "modules/ translator emits an equivalent Redblue statement and passes type-checking",
+        "ops-core/verify.sh returns exit code 0 for this component"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-017",
+      "component": "sum_odd_numbers",
+      "title": "Sum of First n Odd Numbers",
+      "goal": "Formalize in lean/sum_odd_numbers.lean that the sum of the first n odd numbers equals n squared: `(\u2211 i in range n, (2*i + 1)) = n^2`. Proof strategy: induction on n, reducing the inductive step to arithmetic over the closed form.",
+      "accept": [
+        "ops-core/verify.sh sum_odd_numbers exits 0",
+        "lean/sum_odd_numbers.lean proves `\u2200 n, (\u2211 i in range n, 2*i+1) = n^2` with no sorry",
+        "modules/ translator produces a matching Redblue definition and theorem that verify successfully",
+        "ops-core/verify.sh returns exit code 0 for this component"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-018",
+      "component": "euclid_lemma",
+      "title": "Euclid's Lemma",
+      "goal": "Formalize in lean/euclid_lemma.lean that if a prime p divides a product a*b then p divides a or p divides b, for naturals a and b. Proof strategy: use coprimality and the divisibility properties of primes, showing gcd(p,a)=1 or p | a, then apply the divisor-product lemma from the Redblue core library.",
+      "accept": [
+        "ops-core/verify.sh euclid_lemma exits 0",
+        "lean/euclid_lemma.lean proves `\u2200 {p a b}, Nat.Prime p \u2192 p \u2223 a*b \u2192 p \u2223 a \u2228 p \u2223 b` with no sorry",
+        "modules/ translator maps the statement to a Redblue theorem that imports the primality and gcd lemmas",
+        "ops-core/verify.sh returns exit code 0 for this component"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-019",
+      "component": "handshaking_lemma",
+      "title": "Handshaking Lemma (Even Degree Sum)",
+      "goal": "Formalize in lean/handshaking_lemma.lean that in any finite simple graph the sum of vertex degrees is even (equivalently twice the edge count). Proof strategy: double-count edge-vertex incidences by summing degrees and pairing each edge's two endpoints, carried out for a finite graph structure in the Redblue modules/ translator.",
+      "accept": [
+        "ops-core/verify.sh handshaking_lemma exits 0",
+        "lean/handshaking_lemma.lean proves the degree-sum parity theorem for a finite simple graph with no sorry",
+        "modules/ translator defines the graph incidence sum and verifies the double-counting identity",
+        "ops-core/verify.sh returns exit code 0 for this component"
+      ],
+      "status": "pending",
+      "timeout_min": 90
     }
   ]
 }
