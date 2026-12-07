@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 4,
+  "pending": 9,
   "completed": 10,
   "phases": [
     {
@@ -270,6 +270,76 @@
         "lean/handshaking_lemma.lean proves the degree-sum parity theorem for a finite simple graph with no sorry",
         "modules/ translator defines the graph incidence sum and verifies the double-counting identity",
         "ops-core/verify.sh returns exit code 0 for this component"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-020",
+      "component": "triangular_number",
+      "title": "Gauss Sum Formula for Triangular Numbers",
+      "goal": "Formalize in lean/triangular_number.lean that for all n : Nat, 2 * sum_{i=1..n} i = n * (n + 1), equivalently sum_{i=1..n} i = n * (n + 1) / 2, using induction on n with Nat.sum_range_succ-style rewriting; mirror the statement and induction schema in modules/TriangularNumber.rb so the Redblue translator emits the same bounded-sum term and successor rewrite.",
+      "accept": [
+        "ops-core/verify.sh triangular_number exits 0",
+        "lean/triangular_number.lean compiles under Lean 4 + Mathlib with no sorry",
+        "modules/TriangularNumber.rb AST roundtrip matches the Lean statement",
+        "ops-core/verify.sh triangular_number exits 0"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-021",
+      "component": "euclidean_division",
+      "title": "Euclidean Division Algorithm",
+      "goal": "Formalize in lean/euclidean_division.lean that for all a b : Nat with 0 < b there exist unique q r : Nat such that a = b * q + r and r < b, proved by strong induction on a (or Nat.div_add_mod plus Nat.mod_lt); implement the same quotient/remainder witness construction in modules/EuclideanDivision.rb and verify the divisor-nonzero and remainder-bound invariants during translation.",
+      "accept": [
+        "ops-core/verify.sh euclidean_division exits 0",
+        "lean/euclidean_division.lean compiles under Lean 4 + Mathlib with no sorry",
+        "modules/EuclideanDivision.rb preserves the uniqueness/residual invariants in its emitted AST",
+        "ops-core/verify.sh euclidean_division exits 0"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-022",
+      "component": "bernoulli_inequality",
+      "title": "Bernoulli's Inequality",
+      "goal": "Formalize in lean/bernoulli_inequality.lean that for all x : Int (or ordered semiring element) with -1 <= x and all n : Nat, 1 + n * x <= (1 + x)^n, using induction on n and monotonicity of multiplication by the nonnegative factor (1 + x); encode the base case, inductive step, and ordered-ring typeclass assumptions in modules/BernoulliInequality.rb so the translator emits matching power and multiplication nodes.",
+      "accept": [
+        "ops-core/verify.sh bernoulli_inequality exits 0",
+        "lean/bernoulli_inequality.lean compiles under Lean 4 + Mathlib with no sorry",
+        "modules/BernoulliInequality.rb AST roundtrip matches the Lean power/induction structure",
+        "ops-core/verify.sh bernoulli_inequality exits 0"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-023",
+      "component": "sum_of_squares_formula",
+      "title": "Sum of the First n Squares",
+      "goal": "Formalize in lean/sum_of_squares_formula.lean that 6 * sum_{i=1..n} i^2 = n * (n + 1) * (2 * n + 1), equivalently sum_{i=1..n} i^2 = n * (n + 1) * (2 * n + 1) / 6, by induction on n with algebraic normalization (ring_nf) in the successor step; mirror the same finite-sum recurrence in modules/SumOfSquaresFormula.rb and assert the cubic-polynomial normalization nodes roundtrip.",
+      "accept": [
+        "ops-core/verify.sh sum_of_squares_formula exits 0",
+        "lean/sum_of_squares_formula.lean compiles under Lean 4 + Mathlib with no sorry",
+        "modules/SumOfSquaresFormula.rb reproduces the successor-step polynomial identity",
+        "ops-core/verify.sh sum_of_squares_formula exits 0"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-024",
+      "component": "legendre_formula",
+      "title": "Legendre's Formula for Prime Valuation of Factorials",
+      "goal": "Formalize in lean/legendre_formula.lean that for a prime p and n : Nat, the p-adic valuation of n! equals sum_{k>=1} floor(n / p^k), using induction on n and the factorization of (n + 1) or a finite-sum truncation above log_p(n); implement the same restricted valuation sum and floor-division recursion in modules/LegendreFormula.rb so the translator emits matching p-adic valuation and Finset.sum nodes.",
+      "accept": [
+        "ops-core/verify.sh legendre_formula exits 0",
+        "lean/legendre_formula.lean compiles under Lean 4 + Mathlib with no sorry",
+        "modules/LegendreFormula.rb AST roundtrip matches the truncated valuation sum",
+        "ops-core/verify.sh legendre_formula exits 0"
       ],
       "status": "pending",
       "timeout_min": 90
