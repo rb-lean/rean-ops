@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 8,
+  "pending": 10,
   "completed": 12,
   "phases": [
     {
@@ -564,6 +564,34 @@
         "lean/am_gm_two.lean compiles with no sorry and exports am_gm_two",
         "modules/am_gm_two_translator.py emits a Redblue theorem whose statement matches the Lean signature",
         "Equality case a = b is proved and checked by a Lean example"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-038",
+      "component": "am_gm_inequality",
+      "title": "AM-GM Inequality",
+      "goal": "Formalize that for nonnegative reals a and b, (a + b) / 2 >= sqrt (a * b), in lean/am_gm_inequality.lean using Mathlib's Real.sqrt and nlinarith after proving (a - b)^2 >= 0; the modules/ translator should map the two-variable nonnegative case to this lemma and emit the equality condition a = b.",
+      "accept": [
+        "ops-core/verify.sh am_gm_inequality exits 0",
+        "lean/am_gm_inequality.lean compiles with no sorry/admit and imports only Mathlib",
+        "modules/ translator emits a theorem application for two nonnegative inputs with a = b equality condition",
+        "ops-core/verify.sh am_gm_inequality exits 0"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-039",
+      "component": "cauchy_schwarz_inequality",
+      "title": "Cauchy-Schwarz Inequality",
+      "goal": "Formalize the finite-dimensional Cauchy-Schwarz inequality for real vectors u and v, stating (sum i in s, u i * v i)^2 <= (sum i in s, u i ^ 2) * (sum i in s, v i ^ 2), in lean/cauchy_schwarz_inequality.lean using Mathlib's Finset.sum and nlinarith on the discriminant of a nonnegative quadratic; the modules/ translator converts index-list inputs into finite sums.",
+      "accept": [
+        "ops-core/verify.sh cauchy_schwarz_inequality exits 0",
+        "lean/cauchy_schwarz_inequality.lean compiles with no sorry/admit",
+        "modules/ translator builds finite-sum hypotheses from concrete lists and preserves index bounds",
+        "ops-core/verify.sh cauchy_schwarz_inequality exits 0"
       ],
       "status": "pending",
       "timeout_min": 90
