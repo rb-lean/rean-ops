@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 12,
+  "pending": 13,
   "completed": 12,
   "phases": [
     {
@@ -590,6 +590,20 @@
         "lean/cauchy_schwarz_inequality.lean compiles with no sorry/admit",
         "modules/ translator builds finite-sum hypotheses from concrete lists and preserves index bounds",
         "ops-core/verify.sh cauchy_schwarz_inequality exits 0"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-040",
+      "component": "chinese_remainder_coprime",
+      "title": "Chinese Remainder Theorem (Coprime Moduli)",
+      "goal": "In lean/chinese_remainder_coprime.lean, prove that for coprime moduli m n there exists x solving x \u2261 a [MOD m] and x \u2261 b [MOD n], and uniqueness modulo m*n. In modules/, translate the constructive witness and congruence proof into Redblue artifacts.",
+      "accept": [
+        "ops-core/verify.sh chinese_remainder_coprime exits 0",
+        "lean/chinese_remainder_coprime.lean proves existence (and uniqueness modulo product) for coprime moduli with no sorry/admit",
+        "modules/ translator provides a chinese_remainder_coprime case producing a checkable Redblue witness/proof artifact",
+        "ops-core/verify.sh passes for component=chinese_remainder_coprime"
       ],
       "status": "pending",
       "timeout_min": 90
