@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 6,
+  "pending": 7,
   "completed": 12,
   "phases": [
     {
@@ -533,6 +533,20 @@
       "timeout_min": 90,
       "claimed_by": "worker-15",
       "claimed_at": "2026-12-07T21:50:51Z"
+    },
+    {
+      "id": "rean-036",
+      "component": "chinese_remainder_theorem",
+      "title": "Chinese Remainder Theorem",
+      "goal": "Formalize the CRT in lean/chinese_remainder_theorem.lean: for coprime moduli m n and residues a b, construct x with x \u2261 a (mod m) and x \u2261 b (mod n), building the witness via Bezout coefficients; express the same construction in modules/ and prove uniqueness modulo m*n.",
+      "accept": [
+        "ops-core/verify.sh chinese_remainder_theorem exits 0",
+        "lean/chinese_remainder_theorem.lean constructs the solution and proves both congruences",
+        "Uniqueness modulo m*n is stated and proved for coprime moduli",
+        "ops-core/verify.sh chinese_remainder_theorem exits 0"
+      ],
+      "status": "pending",
+      "timeout_min": 90
     }
   ]
 }
