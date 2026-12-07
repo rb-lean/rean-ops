@@ -35,7 +35,7 @@ else
     for lf in "$REAN_DIR/lean/"*.lean; do
         [ -f "$lf" ] || continue
         echo "[LEAN 4] Type-checking $(basename "$lf")..."
-        (cd "$REAN_DIR" && "$LEAN_BIN" "$lf")
+        (cd "$REAN_DIR" && "$LEAN_BIN" "lean/$(basename "$lf")")
         LEAN_RAN=$((LEAN_RAN + 1))
     done
 fi
