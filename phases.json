@@ -5,7 +5,7 @@
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
   "pending": 22,
-  "completed": 10,
+  "completed": 11,
   "phases": [
     {
       "id": "rean-001",
@@ -243,10 +243,10 @@
         "modules/ translator produces a matching Redblue definition and theorem that verify successfully",
         "ops-core/verify.sh returns exit code 0 for this component"
       ],
-      "status": "in_progress",
+      "status": "completed",
       "timeout_min": 90,
-      "claimed_by": "worker-13",
-      "claimed_at": "2026-12-07T17:02:08Z"
+      "attempts": 0,
+      "reopened_count": 0
     },
     {
       "id": "rean-018",
