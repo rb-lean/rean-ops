@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 8,
+  "pending": 9,
   "completed": 12,
   "phases": [
     {
@@ -531,10 +531,10 @@
         "lean/sqrt_prime_irrational.lean compiles with no sorry/admit and proves the no-solution statement for every Nat.Prime p",
         "theorems/sqrt_prime_irrational.rb and modules/SqrtPrimeIrrational.rb preserve the prime hypothesis and the a*a = p*b*b equation with the coprimality reduction"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
-      "claimed_by": "worker-15",
-      "claimed_at": "2026-12-07T21:50:51Z"
+      "attempts": 0,
+      "reopened_count": 0
     },
     {
       "id": "rean-036",
