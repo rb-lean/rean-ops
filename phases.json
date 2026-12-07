@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 7,
+  "pending": 8,
   "completed": 12,
   "phases": [
     {
@@ -379,10 +379,10 @@
         "Both directions of the iff are proven under the stated coprime/parity hypotheses",
         "modules/ translator provides reusable Nat.coprime and odd/even lemmas consumed by the proof"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
-      "claimed_by": "worker-8",
-      "claimed_at": "2026-12-07T21:50:47Z"
+      "attempts": 0,
+      "reopened_count": 0
     },
     {
       "id": "rean-026",
