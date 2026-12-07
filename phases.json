@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 21,
+  "pending": 24,
   "completed": 11,
   "phases": [
     {
@@ -149,12 +149,10 @@
         "ops-core/verify.sh am_gm exits 0",
         "theorems/am_gm.rb preserves hypotheses 0 <= a, 0 <= b and the exact inequality when translated by modules/AmGm.rb"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-1",
-      "claimed_at": "2026-12-07T20:09:27Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-012",
@@ -215,10 +213,8 @@
         "modules/ translator maps the theorem to a Redblue lemma with the same statement and passes verification",
         "ops-core/verify.sh returns exit code 0 for this component"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-4",
-      "claimed_at": "2026-12-07T19:57:13Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-016",
@@ -373,10 +369,8 @@
         "Proof covers m=0, n=0, and reduces m>n via the Euclidean recursion",
         "modules/ translator exposes fib recurrence/addition lemmas usable by Rean"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-13",
-      "claimed_at": "2026-12-07T20:02:29Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-027",
