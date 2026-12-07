@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 11,
+  "pending": 10,
   "completed": 11,
   "phases": [
     {
@@ -201,10 +201,12 @@
         "ops-core/verify.sh fundamental_theorem_arithmetic exits 0",
         "theorems/fundamental_theorem_arithmetic.rb and modules/FundamentalTheoremArithmetic.rb round-trip the list, product, primality, and permutation quantifiers"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "timeout_min": 90,
       "attempts": 1,
-      "reopened_count": 0
+      "reopened_count": 0,
+      "claimed_by": "worker-13",
+      "claimed_at": "2026-12-07T21:51:01Z"
     },
     {
       "id": "rean-015",
