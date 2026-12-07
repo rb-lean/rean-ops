@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 0,
+  "pending": 5,
   "completed": 9,
   "phases": [
     {
@@ -121,6 +121,76 @@
       "timeout_min": 90,
       "attempts": 0,
       "reopened_count": 0
+    },
+    {
+      "id": "rean-010",
+      "component": "euler_totient",
+      "title": "Euler's Totient Divisor Sum Identity",
+      "goal": "Statement: for every n > 0, sum_{d | n} Nat.totient d = n, equivalently the count of pairs (d, a) with d \u2223 n and Nat.Coprime a d equals n. Proof strategy in lean/euler_totient.lean: use Finset.sum over Nat.divisors, build a bijection between such pairs and Fin n via a \u21a6 a % d, prove the fibers partition residues by gcd, and close with Finset.sum_bij plus Nat.card_coprime; mirror the quantification and divisor predicate in modules/EulerTotient.rb with explicit tactic steps and English explanations.",
+      "accept": [
+        "ops-core/verify.sh euler_totient exits 0",
+        "lean/euler_totient.lean compiles under the repo Lean toolchain with no sorry/admit and no new axioms",
+        "ops-core/verify.sh euler_totient exits 0",
+        "theorems/euler_totient.rb AST round-trips through modules/EulerTotient.rb in tests/run.rb"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-011",
+      "component": "am_gm",
+      "title": "Two-Variable AM-GM Inequality",
+      "goal": "Statement: for all real a b with 0 <= a and 0 <= b, 2 * Real.sqrt (a * b) <= a + b, with the n-ary Finset form as a follow-on lemma. Proof strategy in lean/am_gm.lean: derive 0 <= (a - b)^2, expand to 4*a*b <= (a + b)^2, apply Real.sqrt_le' and Real.sq_sqrt under nonnegativity, then prove the n-ary version by induction on Finset.card using the two-variable step; encode the same hypotheses and inequality tree in modules/AmGm.rb.",
+      "accept": [
+        "ops-core/verify.sh am_gm exits 0",
+        "lean/am_gm.lean compiles with no sorry/admit and the two-variable and Finset lemmas are kernel-checked",
+        "ops-core/verify.sh am_gm exits 0",
+        "theorems/am_gm.rb preserves hypotheses 0 <= a, 0 <= b and the exact inequality when translated by modules/AmGm.rb"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-012",
+      "component": "bezout_identity",
+      "title": "Bezout's Identity for Natural Numbers",
+      "goal": "Statement: for all a b : Nat there exist x y : Int such that (a : Int) * x + (b : Int) * y = (Nat.gcd a b : Int), together with the coprime corollary. Proof strategy in lean/bezout_identity.lean: induct on a, b using Nat.gcd.induction, use Nat.mod_add_div to transport a coefficient solution from (b % a, a) to (a, b), and handle the base case with gcd 0 b = b; mirror the existential integer coefficients and gcd term in modules/BezoutIdentity.rb with step-by-step Euclidean-algorithm explanations.",
+      "accept": [
+        "ops-core/verify.sh bezout_identity exits 0",
+        "lean/bezout_identity.lean compiles with no sorry/admit and proves the gcd equality, not only the coprime special case",
+        "ops-core/verify.sh bezout_identity exits 0",
+        "theorems/bezout_identity.rb and modules/BezoutIdentity.rb round-trip the exists-forall structure and Int coefficient types"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-013",
+      "component": "wilson_theorem",
+      "title": "Wilson's Theorem",
+      "goal": "Statement: for every p, 1 < p implies (Nat.Prime p <-> (p - 1)! \u2261 p - 1 [MOD p]), with the prime-to-congruence direction and the converse both proved. Proof strategy in lean/wilson_theorem.lean: in the forward direction pair each nonzero residue in Fin p with its modular inverse, isolate the self-inverse elements 1 and p - 1, and cancel the paired product; in the converse use a nontrivial divisor d of composite p to show (p - 1)! is divisible by p, contradicting the congruence; encode Nat.ModEq and the factorial term in modules/WilsonTheorem.rb.",
+      "accept": [
+        "ops-core/verify.sh wilson_theorem exits 0",
+        "lean/wilson_theorem.lean compiles with no sorry/admit and proves both directions of the iff",
+        "ops-core/verify.sh wilson_theorem exits 0",
+        "theorems/wilson_theorem.rb and modules/WilsonTheorem.rb preserve the 1 < p hypothesis and Nat.ModEq statement"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-014",
+      "component": "fundamental_theorem_arithmetic",
+      "title": "Fundamental Theorem of Arithmetic",
+      "goal": "Statement: every n with 1 < n has a finite list l of primes with l.prod = n, and any two such prime-factor lists are List.Perm-equivalent, giving existence and uniqueness up to permutation. Proof strategy in lean/fundamental_theorem_arithmetic.lean: prove existence by strong induction using Nat.exists_prime_and_dvd and multiply the factorization of n / p; prove uniqueness by induction on the list length, applying Euclid's lemma to match a prime from one list with a prime in the other and then using List.Perm.cons; mirror both the existential factorization and uniqueness clauses in modules/FundamentalTheoremArithmetic.rb.",
+      "accept": [
+        "ops-core/verify.sh fundamental_theorem_arithmetic exits 0",
+        "lean/fundamental_theorem_arithmetic.lean compiles with no sorry/admit and states both existence and Perm-uniqueness",
+        "ops-core/verify.sh fundamental_theorem_arithmetic exits 0",
+        "theorems/fundamental_theorem_arithmetic.rb and modules/FundamentalTheoremArithmetic.rb round-trip the list, product, primality, and permutation quantifiers"
+      ],
+      "status": "pending",
+      "timeout_min": 90
     }
   ]
 }
