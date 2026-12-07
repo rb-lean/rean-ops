@@ -5,7 +5,7 @@
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
   "pending": 5,
-  "completed": 9,
+  "completed": 10,
   "phases": [
     {
       "id": "rean-001",
@@ -133,10 +133,10 @@
         "ops-core/verify.sh euler_totient exits 0",
         "theorems/euler_totient.rb AST round-trips through modules/EulerTotient.rb in tests/run.rb"
       ],
-      "status": "in_progress",
+      "status": "completed",
       "timeout_min": 90,
-      "claimed_by": "worker-13",
-      "claimed_at": "2026-12-07T16:19:27Z"
+      "attempts": 0,
+      "reopened_count": 0
     },
     {
       "id": "rean-011",
