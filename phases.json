@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 10,
+  "pending": 15,
   "completed": 10,
   "phases": [
     {
@@ -340,6 +340,76 @@
         "lean/legendre_formula.lean compiles under Lean 4 + Mathlib with no sorry",
         "modules/LegendreFormula.rb AST roundtrip matches the truncated valuation sum",
         "ops-core/verify.sh legendre_formula exits 0"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-025",
+      "component": "pythagorean_triples",
+      "title": "Characterization of Primitive Pythagorean Triples",
+      "goal": "In lean/pythagorean_triples.lean prove that for coprime positive naturals a,b, c, a^2 + b^2 = c^2 iff there exist coprime m>n, m-n odd, with a = m^2 - n^2, b = 2*m*n (or swapped), c = m^2 + n^2; strategy: derive parity and divisibility constraints, use Nat.Coprime and Nat.gcd manipulations, construct the parametrization and verify the identity by ring_nf and omega, with a modules/ translator exposing the Euclidean algorithm and gcd lemmas to Rean.",
+      "accept": [
+        "ops-core/verify.sh pythagorean_triples exits 0",
+        "lean/pythagorean_triples.lean compiles with lake build and no sorry in the main theorem",
+        "Both directions of the iff are proven under the stated coprime/parity hypotheses",
+        "modules/ translator provides reusable Nat.coprime and odd/even lemmas consumed by the proof"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-026",
+      "component": "gcd_fibonacci",
+      "title": "GCD of Fibonacci Numbers",
+      "goal": "In lean/gcd_fibonacci.lean prove Nat.gcd (fib m) (fib n) = fib (Nat.gcd m n) for all naturals m,n using the standard Fibonacci recurrence; strategy: establish fib addition and gcd identities (gcd (fib (m+n)) (fib m) = gcd (fib n) (fib m)), apply strong induction on the Euclidean algorithm recursion, and close with Nat.gcd_rec; the modules/ translator exports fib recurrence and divisibility lemmas.",
+      "accept": [
+        "ops-core/verify.sh gcd_fibonacci exits 0",
+        "lean/gcd_fibonacci.lean builds and the theorem has no sorry",
+        "Proof covers m=0, n=0, and reduces m>n via the Euclidean recursion",
+        "modules/ translator exposes fib recurrence/addition lemmas usable by Rean"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-027",
+      "component": "vandermonde_identity",
+      "title": "Vandermonde Convolution",
+      "goal": "In lean/vandermonde_identity.lean prove the Vandermonde convolution sum_{k=0}^{r} C(m,k)*C(n,r-k) = C(m+n,r) for naturals m,n,r; strategy: use the binomial theorem or a combinatorial double-counting argument via Finset.sum and Nat.choose, prove by induction on r with Pascal's identity, and finish with Finset.sum_congr plus ring/omega; the modules/ translator supplies Nat.choose recurrences and sum lemmas.",
+      "accept": [
+        "ops-core/verify.sh vandermonde_identity exits 0",
+        "lean/vandermonde_identity.lean compiles under lake build with no sorry",
+        "The convolution is stated with Finset.range and Nat.choose and proven for all naturals",
+        "modules/ translator exposes Pascal and binomial coefficient lemmas"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-028",
+      "component": "geometric_series",
+      "title": "Finite Geometric Series Formula",
+      "goal": "In lean/geometric_series.lean prove for a commutative ring and q != 1 that (q - 1) * sum_{i=0}^{n-1} q^i = q^n - 1 (and the usual ratio form); strategy: telescoping induction on n over Finset.range, using Finset.mul_sum, Finset.sum_range_succ, and field_simp/ring; the modules/ translator exposes Finset sum and power lemmas for Rean.",
+      "accept": [
+        "ops-core/verify.sh geometric_series exits 0",
+        "lean/geometric_series.lean builds with no sorry in the main theorem",
+        "Formula proven for all n and q != 1 in a field (or CommRing with the stated hypothesis)",
+        "modules/ translator provides reusable Finset.sum_range and pow_succ lemmas"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-029",
+      "component": "mobius_inversion",
+      "title": "M\u00f6bius Inversion Formula",
+      "goal": "In lean/mobius_inversion.lean define the M\u00f6bius function and prove that if g(n) = sum_{d|n} f(d) then f(n) = sum_{d|n} mu(d)*g(n/d) for arithmetic functions on positive naturals; strategy: use Dirichlet convolution, prove mu * 1 = epsilon via the identity sum_{d|n} mu(d) = [n=1], then apply convolution associativity and cancellativity; the modules/ translator exports divisors, Dirichlet convolution, and the zeta/Mobius lemmas.",
+      "accept": [
+        "ops-core/verify.sh mobius_inversion exits 0",
+        "lean/mobius_inversion.lean compiles and the inversion theorem is sorry-free",
+        "M\u00f6bius function is defined and sum_{d|n} mu(d) = if n=1 then 1 else 0 is proven",
+        "modules/ translator exposes divisors and Dirichlet convolution utilities used by Rean"
       ],
       "status": "pending",
       "timeout_min": 90
