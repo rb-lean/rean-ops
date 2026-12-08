@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 16,
+  "pending": 18,
   "completed": 15,
   "phases": [
     {
@@ -194,17 +194,18 @@
       "id": "rean-014",
       "component": "fundamental_theorem_arithmetic",
       "title": "Fundamental Theorem of Arithmetic",
-      "goal": "Statement: every n with 1 < n has a finite list l of primes with l.prod = n, and any two such prime-factor lists are List.Perm-equivalent, giving existence and uniqueness up to permutation. Proof strategy in lean/fundamental_theorem_arithmetic.lean: prove existence by strong induction using Nat.exists_prime_and_dvd and multiply the factorization of n / p; prove uniqueness by induction on the list length, applying Euclid's lemma to match a prime from one list with a prime in the other and then using List.Perm.cons; mirror both the existential factorization and uniqueness clauses in modules/FundamentalTheoremArithmetic.rb.",
+      "goal": "Statement: every n with 1 < n has a finite list l of primes with l.prod = n, and any two such prime-factor lists are List.Perm-equivalent, giving existence and uniqueness up to permutation. Proof strategy in lean/fundamental_theorem_arithmetic.lean: prove existence by strong induction using Nat.exists_prime_and_dvd and multiply the factorization of n / p; prove uniqueness by induction on the list length, applying Euclid's lemma to match a prime from one list with a prime in the other and then using List.Perm.cons; mirror both the existential factorization and uniqueness clauses in modules/FundamentalTheoremArithmetic.rb. [AUTO-REMEDIATED from needs_human: verify existing code with ops-core/verify.sh and fix only remaining blockers/edge-case tests without deleting working code.]",
       "accept": [
         "ops-core/verify.sh fundamental_theorem_arithmetic exits 0",
         "lean/fundamental_theorem_arithmetic.lean compiles with no sorry/admit and states both existence and Perm-uniqueness",
         "ops-core/verify.sh fundamental_theorem_arithmetic exits 0",
         "theorems/fundamental_theorem_arithmetic.rb and modules/FundamentalTheoremArithmetic.rb round-trip the list, product, primality, and permutation quantifiers"
       ],
-      "status": "needs_human",
+      "status": "pending",
       "timeout_min": 90,
-      "attempts": 3,
-      "reopened_count": 0
+      "attempts": 0,
+      "reopened_count": 0,
+      "needs_human_requeued": 1
     },
     {
       "id": "rean-015",
@@ -744,6 +745,20 @@
         "lean/fermat_little_theorem.lean proves fermat_little : for p : Nat, Nat.Prime p -> for a : ZMod p, a != 0 -> a^(p-1) = 1 and the Nat.ModEq corollary, no sorry",
         "modules/ translator represents the modular congruence faithfully in Redblue output",
         "ops-core/verify.sh fermat_little_theorem returns exit code 0"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-049",
+      "component": "euler_totient_sum",
+      "title": "Euler Totient Divisor Sum",
+      "goal": "In lean/euler_totient_sum.lean, prove Gauss's identity \u2211 d in n.divisors, Nat.totient d = n for every n \u2265 1, with the divisor sum over positive divisors. In modules/euler_totient_sum, add a translator entry mapping divisor-indexed totient sums to Finset.sum over Nat.divisors with the n \u2265 1 guard. Proof strategy: partition {1, \u2026, n} by gcd(k,n) = n/d and count elements with gcd(k,n) = n/d using Nat.totient, then reindex over divisors.",
+      "accept": [
+        "ops-core/verify.sh euler_totient_sum exits 0",
+        "lake env lean lean/euler_totient_sum.lean exits with code 0",
+        "the statement uses Nat.divisors and Nat.totient and handles n = 1 explicitly",
+        "ops-core/verify.sh --component euler_totient_sum passes and modules/euler_totient_sum translator test succeeds"
       ],
       "status": "pending",
       "timeout_min": 90
