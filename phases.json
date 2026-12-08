@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 13,
+  "pending": 15,
   "completed": 15,
   "phases": [
     {
@@ -704,6 +704,34 @@
         "ops-core/verify.sh intermediate_value exits 0",
         "lean/intermediate_value.lean compiles with no sorry and proves existence of a root between endpoints of opposite sign",
         "modules/IntermediateValue.rb AST round-trip preserves hypotheses, conclusion, and proof-step annotations"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-046",
+      "component": "eulers_theorem",
+      "title": "Euler's Theorem",
+      "goal": "Formalize in lean/eulers_theorem.lean that if Nat.Coprime a n then a ^ Nat.totient n \u2261 1 [MOD n], using a totient-based modular arithmetic proof strategy; add a modules/ translator rule that converts the theorem and its proof into Redblue form.",
+      "accept": [
+        "ops-core/verify.sh eulers_theorem exits 0",
+        "lean/eulers_theorem.lean defines eulers_theorem with a complete proof and no sorry or admit.",
+        "modules/ includes a translator mapping for eulers_theorem with required dependency handling.",
+        "ops-core/verify.sh passes for the eulers_theorem component."
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-047",
+      "component": "fermats_little_theorem",
+      "title": "Fermat's Little Theorem",
+      "goal": "Prove in lean/fermats_little_theorem.lean that for a prime p and integer a not divisible by p, a ^ (p - 1) \u2261 1 [MOD p] (and the a ^ p \u2261 a [MOD p] corollary), deriving from modular arithmetic or Euler's theorem; add a modules/ translator mapping for the theorem and corollary.",
+      "accept": [
+        "ops-core/verify.sh fermats_little_theorem exits 0",
+        "lean/fermats_little_theorem.lean contains a complete fermats_little_theorem proof with no sorry or admit.",
+        "modules/ translator emits valid Redblue definitions for fermats_little_theorem and its corollary.",
+        "ops-core/verify.sh passes for the fermats_little_theorem component."
       ],
       "status": "pending",
       "timeout_min": 90
