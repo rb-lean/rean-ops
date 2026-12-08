@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 21,
+  "pending": 20,
   "completed": 17,
   "phases": [
     {
@@ -500,10 +500,12 @@
         "lean/euler_theorem.lean compiles with no sorry/admit and proves Nat.ModEq n (a ^ Nat.totient n) 1 from Nat.Coprime a n",
         "theorems/euler_theorem.rb and modules/EulerTheorem.rb preserve the coprimality hypothesis and the modular exponentiation statement"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0
+      "reopened_count": 0,
+      "claimed_by": "worker-9",
+      "claimed_at": "2026-12-08T15:47:48Z"
     },
     {
       "id": "rean-033",
