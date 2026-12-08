@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 21,
+  "pending": 20,
   "completed": 17,
   "phases": [
     {
@@ -334,10 +334,12 @@
         "modules/BernoulliInequality.rb AST roundtrip matches the Lean power/induction structure",
         "ops-core/verify.sh bernoulli_inequality exits 0"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "timeout_min": 90,
       "attempts": 1,
-      "reopened_count": 0
+      "reopened_count": 0,
+      "claimed_by": "worker-5",
+      "claimed_at": "2026-12-08T21:18:42Z"
     },
     {
       "id": "rean-023",
