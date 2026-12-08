@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 31,
+  "pending": 30,
   "completed": 17,
   "phases": [
     {
@@ -476,10 +476,12 @@
         "lean/gcd_lcm_product.lean compiles with no sorry/admit and proves the full Nat identity including zero cases",
         "theorems/gcd_lcm_product.rb and modules/GcdLcmProduct.rb round-trip the gcd, lcm, and product terms in tests/run.rb"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0
+      "reopened_count": 0,
+      "claimed_by": "worker-12",
+      "claimed_at": "2026-12-08T12:39:37Z"
     },
     {
       "id": "rean-032",
