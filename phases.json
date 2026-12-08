@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 28,
+  "pending": 29,
   "completed": 17,
   "phases": [
     {
@@ -446,12 +446,10 @@
         "M\u00f6bius function is defined and sum_{d|n} mu(d) = if n=1 then 1 else 0 is proven",
         "modules/ translator exposes divisors and Dirichlet convolution utilities used by Rean"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-9",
-      "claimed_at": "2026-12-08T12:31:26Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-030",
