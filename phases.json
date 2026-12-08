@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 14,
+  "pending": 13,
   "completed": 15,
   "phases": [
     {
@@ -435,8 +435,10 @@
         "Formula proven for all n and q != 1 in a field (or CommRing with the stated hypothesis)",
         "modules/ translator provides reusable Finset.sum_range and pow_succ lemmas"
       ],
-      "status": "pending",
-      "timeout_min": 90
+      "status": "in_progress",
+      "timeout_min": 90,
+      "claimed_by": "worker-5",
+      "claimed_at": "2026-12-08T03:39:19Z"
     },
     {
       "id": "rean-029",
