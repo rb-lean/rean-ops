@@ -201,12 +201,10 @@
         "ops-core/verify.sh fundamental_theorem_arithmetic exits 0",
         "theorems/fundamental_theorem_arithmetic.rb and modules/FundamentalTheoremArithmetic.rb round-trip the list, product, primality, and permutation quantifiers"
       ],
-      "status": "in_progress",
+      "status": "needs_human",
       "timeout_min": 90,
-      "attempts": 2,
-      "reopened_count": 0,
-      "claimed_by": "worker-4",
-      "claimed_at": "2026-12-08T03:21:49Z"
+      "attempts": 3,
+      "reopened_count": 0
     },
     {
       "id": "rean-015",
