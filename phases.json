@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 15,
+  "pending": 16,
   "completed": 15,
   "phases": [
     {
@@ -732,6 +732,20 @@
         "lean/fermats_little_theorem.lean contains a complete fermats_little_theorem proof with no sorry or admit.",
         "modules/ translator emits valid Redblue definitions for fermats_little_theorem and its corollary.",
         "ops-core/verify.sh passes for the fermats_little_theorem component."
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-048",
+      "component": "fermat_little_theorem",
+      "title": "Fermat's Little Theorem",
+      "goal": "Formalize in lean/fermat_little_theorem.lean that for a prime p and integer a not divisible by p, a^(p-1) \u2261 1 mod p, and the equivalent a^p \u2261 a mod p form. Proof strategy: use the group-of-units argument on ZMod p, or Mathlib's Nat.ModEq and ZMod.pow_card_sub_one_eq_one, then translate the modular congruence through modules/fermat_little_theorem for Redblue.",
+      "accept": [
+        "ops-core/verify.sh fermat_little_theorem exits 0",
+        "lean/fermat_little_theorem.lean proves fermat_little : for p : Nat, Nat.Prime p -> for a : ZMod p, a != 0 -> a^(p-1) = 1 and the Nat.ModEq corollary, no sorry",
+        "modules/ translator represents the modular congruence faithfully in Redblue output",
+        "ops-core/verify.sh fermat_little_theorem returns exit code 0"
       ],
       "status": "pending",
       "timeout_min": 90
