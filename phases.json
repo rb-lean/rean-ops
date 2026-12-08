@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 27,
+  "pending": 31,
   "completed": 14,
   "phases": [
     {
@@ -149,12 +149,10 @@
         "ops-core/verify.sh am_gm exits 0",
         "theorems/am_gm.rb preserves hypotheses 0 <= a, 0 <= b and the exact inequality when translated by modules/AmGm.rb"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-1",
-      "claimed_at": "2026-12-07T21:51:03Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-012",
@@ -341,10 +339,8 @@
         "modules/SumOfSquaresFormula.rb reproduces the successor-step polynomial identity",
         "ops-core/verify.sh sum_of_squares_formula exits 0"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-12",
-      "claimed_at": "2026-12-07T21:50:28Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-024",
@@ -481,12 +477,10 @@
         "lean/euler_theorem.lean compiles with no sorry/admit and proves Nat.ModEq n (a ^ Nat.totient n) 1 from Nat.Coprime a n",
         "theorems/euler_theorem.rb and modules/EulerTheorem.rb preserve the coprimality hypothesis and the modular exponentiation statement"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-11",
-      "claimed_at": "2026-12-08T00:35:24Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-033",
@@ -563,10 +557,8 @@
         "modules/am_gm_two_translator.py emits a Redblue theorem whose statement matches the Lean signature",
         "Equality case a = b is proved and checked by a Lean example"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-15",
-      "claimed_at": "2026-12-08T00:46:48Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-038",
