@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 32,
+  "pending": 33,
   "completed": 17,
   "phases": [
     {
@@ -618,10 +618,8 @@
         "modules/ translator provides a chinese_remainder_coprime case producing a checkable Redblue witness/proof artifact",
         "ops-core/verify.sh passes for component=chinese_remainder_coprime"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-14",
-      "claimed_at": "2026-12-08T08:53:11Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-041",
