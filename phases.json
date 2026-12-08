@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 24,
+  "pending": 25,
   "completed": 13,
   "phases": [
     {
@@ -501,12 +501,10 @@
         "lean/pascal_identity.lean compiles with no sorry/admit and proves the recurrence for all n and k including out-of-range k",
         "theorems/pascal_identity.rb and modules/PascalIdentity.rb round-trip the three Nat.choose applications and the equality"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
-      "attempts": 1,
-      "reopened_count": 0,
-      "claimed_by": "worker-14",
-      "claimed_at": "2026-12-08T00:54:03Z"
+      "attempts": 2,
+      "reopened_count": 0
     },
     {
       "id": "rean-034",
