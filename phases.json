@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 15,
+  "pending": 16,
   "completed": 15,
   "phases": [
     {
@@ -149,12 +149,10 @@
         "ops-core/verify.sh am_gm exits 0",
         "theorems/am_gm.rb preserves hypotheses 0 <= a, 0 <= b and the exact inequality when translated by modules/AmGm.rb"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-1",
-      "claimed_at": "2026-12-08T03:21:53Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-012",
