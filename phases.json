@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 25,
+  "pending": 37,
   "completed": 17,
   "phases": [
     {
@@ -149,12 +149,10 @@
         "ops-core/verify.sh am_gm exits 0",
         "theorems/am_gm.rb preserves hypotheses 0 <= a, 0 <= b and the exact inequality when translated by modules/AmGm.rb"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-1",
-      "claimed_at": "2026-12-08T07:02:30Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-012",
@@ -199,13 +197,11 @@
         "ops-core/verify.sh fundamental_theorem_arithmetic exits 0",
         "theorems/fundamental_theorem_arithmetic.rb and modules/FundamentalTheoremArithmetic.rb round-trip the list, product, primality, and permutation quantifiers"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
       "reopened_count": 0,
-      "needs_human_requeued": 1,
-      "claimed_by": "worker-3",
-      "claimed_at": "2026-12-08T07:12:06Z"
+      "needs_human_requeued": 1
     },
     {
       "id": "rean-015",
@@ -314,10 +310,8 @@
         "modules/EuclideanDivision.rb preserves the uniqueness/residual invariants in its emitted AST",
         "ops-core/verify.sh euclidean_division exits 0"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-5",
-      "claimed_at": "2026-12-08T06:11:13Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-022",
@@ -346,12 +340,10 @@
         "modules/SumOfSquaresFormula.rb reproduces the successor-step polynomial identity",
         "ops-core/verify.sh sum_of_squares_formula exits 0"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-6",
-      "claimed_at": "2026-12-08T07:00:04Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-024",
@@ -412,12 +404,10 @@
         "The convolution is stated with Finset.range and Nat.choose and proven for all naturals",
         "modules/ translator exposes Pascal and binomial coefficient lemmas"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-7",
-      "claimed_at": "2026-12-08T06:05:31Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-028",
@@ -446,12 +436,10 @@
         "M\u00f6bius function is defined and sum_{d|n} mu(d) = if n=1 then 1 else 0 is proven",
         "modules/ translator exposes divisors and Dirichlet convolution utilities used by Rean"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-16",
-      "claimed_at": "2026-12-08T03:21:46Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-030",
@@ -544,12 +532,10 @@
         "lean/sqrt_prime_irrational.lean compiles with no sorry/admit and proves the no-solution statement for every Nat.Prime p",
         "theorems/sqrt_prime_irrational.rb and modules/SqrtPrimeIrrational.rb preserve the prime hypothesis and the a*a = p*b*b equation with the coprimality reduction"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-9",
-      "claimed_at": "2026-12-08T06:43:50Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-036",
@@ -594,10 +580,8 @@
         "modules/ translator emits a theorem application for two nonnegative inputs with a = b equality condition",
         "ops-core/verify.sh am_gm_inequality exits 0"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-11",
-      "claimed_at": "2026-12-08T06:42:12Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-039",
@@ -640,10 +624,8 @@
         "lean/lagrange_four_squares.lean compiles with no sorry and proves forall n : Nat, exists a b c d : Int, n = a^2 + b^2 + c^2 + d^2",
         "modules/LagrangeFourSquares.rb AST round-trip preserves statement and proof-step nodes under tests/run.rb"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-12",
-      "claimed_at": "2026-12-08T05:55:36Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-042",
@@ -656,12 +638,10 @@
         "lean/quadratic_reciprocity.lean builds without sorry and states the reciprocity equivalence for distinct odd primes",
         "modules/QuadraticReciprocity.rb exposes statement and proof steps that survive JSON AST round-trip"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 1,
-      "reopened_count": 0,
-      "claimed_by": "worker-13",
-      "claimed_at": "2026-12-08T06:54:46Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-043",
@@ -688,10 +668,8 @@
         "lean/de_moivre.lean compiles without sorry and states the formula for Complex.cos and Complex.sin",
         "modules/DeMoivre.rb round-trips the complete forall/equality AST with tactic-step explanations"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-14",
-      "claimed_at": "2026-12-08T06:02:25Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-045",
@@ -732,10 +710,8 @@
         "modules/ translator emits valid Redblue definitions for fermats_little_theorem and its corollary.",
         "ops-core/verify.sh passes for the fermats_little_theorem component."
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-17",
-      "claimed_at": "2026-12-08T06:02:40Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-048",
