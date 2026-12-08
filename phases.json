@@ -5,7 +5,7 @@
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
   "pending": 26,
-  "completed": 13,
+  "completed": 14,
   "phases": [
     {
       "id": "rean-001",
@@ -595,10 +595,10 @@
         "modules/ translator builds finite-sum hypotheses from concrete lists and preserves index bounds",
         "ops-core/verify.sh cauchy_schwarz_inequality exits 0"
       ],
-      "status": "in_progress",
+      "status": "completed",
       "timeout_min": 90,
-      "claimed_by": "worker-16",
-      "claimed_at": "2026-12-08T00:36:44Z"
+      "attempts": 0,
+      "reopened_count": 0
     },
     {
       "id": "rean-040",
