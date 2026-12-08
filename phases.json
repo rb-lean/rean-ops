@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 34,
+  "pending": 33,
   "completed": 17,
   "phases": [
     {
@@ -280,10 +280,12 @@
         "modules/ translator defines the graph incidence sum and verifies the double-counting identity",
         "ops-core/verify.sh returns exit code 0 for this component"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "timeout_min": 90,
       "attempts": 1,
-      "reopened_count": 0
+      "reopened_count": 0,
+      "claimed_by": "worker-6",
+      "claimed_at": "2026-12-08T08:52:58Z"
     },
     {
       "id": "rean-020",
