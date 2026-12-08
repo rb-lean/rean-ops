@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 18,
+  "pending": 19,
   "completed": 15,
   "phases": [
     {
@@ -350,10 +350,10 @@
         "modules/SumOfSquaresFormula.rb reproduces the successor-step polynomial identity",
         "ops-core/verify.sh sum_of_squares_formula exits 0"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
-      "claimed_by": "worker-12",
-      "claimed_at": "2026-12-08T03:21:44Z"
+      "attempts": 0,
+      "reopened_count": 0
     },
     {
       "id": "rean-024",
