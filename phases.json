@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 16,
+  "pending": 21,
   "completed": 12,
   "phases": [
     {
@@ -606,6 +606,76 @@
         "lean/chinese_remainder_coprime.lean proves existence (and uniqueness modulo product) for coprime moduli with no sorry/admit",
         "modules/ translator provides a chinese_remainder_coprime case producing a checkable Redblue witness/proof artifact",
         "ops-core/verify.sh passes for component=chinese_remainder_coprime"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-041",
+      "component": "lagrange_four_squares",
+      "title": "Lagrange's Four-Square Theorem",
+      "goal": "State and prove that every natural number is the sum of four integer squares in lean/lagrange_four_squares.lean using Mathlib's Nat.sum_four_squares and induction on the descent step; add modules/LagrangeFourSquares.rb translating the existential four-square decomposition and proof tactics (induction, descent, modular arithmetic) into Rean Redblue AST nodes with round-trip checks.",
+      "accept": [
+        "ops-core/verify.sh lagrange_four_squares exits 0",
+        "ops-core/verify.sh lagrange_four_squares exits 0",
+        "lean/lagrange_four_squares.lean compiles with no sorry and proves forall n : Nat, exists a b c d : Int, n = a^2 + b^2 + c^2 + d^2",
+        "modules/LagrangeFourSquares.rb AST round-trip preserves statement and proof-step nodes under tests/run.rb"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-042",
+      "component": "quadratic_reciprocity",
+      "title": "Law of Quadratic Reciprocity",
+      "goal": "Formalize the quadratic reciprocity law for odd primes p and q in lean/quadratic_reciprocity.lean via the Legendre symbol and Mathlib's ZMod.quadratic_reciprocity, structuring the proof through Euler's criterion and the Gauss lemma; add modules/QuadraticReciprocity.rb mapping the statement, Legendre-symbol cases, and tactic script into Redblue prose blocks.",
+      "accept": [
+        "ops-core/verify.sh quadratic_reciprocity exits 0",
+        "ops-core/verify.sh quadratic_reciprocity exits 0",
+        "lean/quadratic_reciprocity.lean builds without sorry and states the reciprocity equivalence for distinct odd primes",
+        "modules/QuadraticReciprocity.rb exposes statement and proof steps that survive JSON AST round-trip"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-043",
+      "component": "lucas_theorem",
+      "title": "Lucas's Theorem for Binomial Coefficients Modulo a Prime",
+      "goal": "State and prove Lucas's theorem, expressing Nat.choose n k modulo a prime p as the product of digit-wise binomial coefficients in base p, in lean/lucas_theorem.lean using Mathlib's Lucas congruence results and induction on the base-p expansion; add modules/LucasTheorem.rb translating the digit decomposition and congruence proof into Rean Redblue AST.",
+      "accept": [
+        "ops-core/verify.sh lucas_theorem exits 0",
+        "ops-core/verify.sh lucas_theorem exits 0",
+        "lean/lucas_theorem.lean compiles with no sorry and proves the base-p digit product congruence for Nat.choose",
+        "modules/LucasTheorem.rb preserves theorem parameters, statement, and tactic explanations through AST round-trip"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-044",
+      "component": "de_moivre",
+      "title": "De Moivre's Formula",
+      "goal": "Formalize De Moivre's formula (cos theta + i sin theta)^n = cos(n theta) + i sin(n theta) for all natural n and real theta in lean/de_moivre.lean, proving it by induction using Complex.cos_add_sin_mul_I and trigonometric addition identities; add modules/DeMoivre.rb mapping the complex-exponential statement and induction tactics to Redblue AST nodes.",
+      "accept": [
+        "ops-core/verify.sh de_moivre exits 0",
+        "ops-core/verify.sh de_moivre exits 0",
+        "lean/de_moivre.lean compiles without sorry and states the formula for Complex.cos and Complex.sin",
+        "modules/DeMoivre.rb round-trips the complete forall/equality AST with tactic-step explanations"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-045",
+      "component": "intermediate_value",
+      "title": "Intermediate Value Theorem",
+      "goal": "State and prove the intermediate value theorem for continuous real functions on a closed interval in lean/intermediate_value.lean using Mathlib's IntermediateValueTheorem and a supremum/sup-set argument; add modules/IntermediateValue.rb translating the continuity hypothesis, interval endpoints, and bisection proof strategy into Rean Redblue AST.",
+      "accept": [
+        "ops-core/verify.sh intermediate_value exits 0",
+        "ops-core/verify.sh intermediate_value exits 0",
+        "lean/intermediate_value.lean compiles with no sorry and proves existence of a root between endpoints of opposite sign",
+        "modules/IntermediateValue.rb AST round-trip preserves hypotheses, conclusion, and proof-step annotations"
       ],
       "status": "pending",
       "timeout_min": 90
