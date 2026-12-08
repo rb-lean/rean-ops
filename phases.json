@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 21,
+  "pending": 20,
   "completed": 17,
   "phases": [
     {
@@ -602,8 +602,10 @@
         "modules/ translator emits a theorem application for two nonnegative inputs with a = b equality condition",
         "ops-core/verify.sh am_gm_inequality exits 0"
       ],
-      "status": "pending",
-      "timeout_min": 90
+      "status": "in_progress",
+      "timeout_min": 90,
+      "claimed_by": "worker-11",
+      "claimed_at": "2026-12-08T23:21:38Z"
     },
     {
       "id": "rean-039",
