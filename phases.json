@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 21,
+  "pending": 22,
   "completed": 12,
   "phases": [
     {
@@ -301,10 +301,10 @@
         "modules/TriangularNumber.rb AST roundtrip matches the Lean statement",
         "ops-core/verify.sh triangular_number exits 0"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
-      "claimed_by": "worker-6",
-      "claimed_at": "2026-12-07T21:50:43Z"
+      "attempts": 1,
+      "reopened_count": 0
     },
     {
       "id": "rean-021",
