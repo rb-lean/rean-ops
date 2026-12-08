@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 21,
+  "pending": 20,
   "completed": 17,
   "phases": [
     {
@@ -568,10 +568,12 @@
         "Uniqueness modulo m*n is stated and proved for coprime moduli",
         "ops-core/verify.sh chinese_remainder_theorem exits 0"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "timeout_min": 90,
       "attempts": 1,
-      "reopened_count": 0
+      "reopened_count": 0,
+      "claimed_by": "worker-10",
+      "claimed_at": "2026-12-08T22:18:32Z"
     },
     {
       "id": "rean-037",
