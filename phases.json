@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 24,
+  "pending": 25,
   "completed": 17,
   "phases": [
     {
@@ -584,12 +584,10 @@
         "modules/am_gm_two_translator.py emits a Redblue theorem whose statement matches the Lean signature",
         "Equality case a = b is proved and checked by a Lean example"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-16",
-      "claimed_at": "2026-12-08T08:53:04Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-038",
