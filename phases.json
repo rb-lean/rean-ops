@@ -5,7 +5,7 @@
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
   "pending": 18,
-  "completed": 15,
+  "completed": 16,
   "phases": [
     {
       "id": "rean-001",
@@ -400,12 +400,10 @@
         "Proof covers m=0, n=0, and reduces m>n via the Euclidean recursion",
         "modules/ translator exposes fib recurrence/addition lemmas usable by Rean"
       ],
-      "status": "in_progress",
+      "status": "completed",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-7",
-      "claimed_at": "2026-12-08T03:22:06Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-027",
