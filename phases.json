@@ -5,7 +5,7 @@
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
   "pending": 14,
-  "completed": 14,
+  "completed": 15,
   "phases": [
     {
       "id": "rean-001",
@@ -269,12 +269,10 @@
         "modules/ translator maps the statement to a Redblue theorem that imports the primality and gcd lemmas",
         "ops-core/verify.sh returns exit code 0 for this component"
       ],
-      "status": "in_progress",
+      "status": "completed",
       "timeout_min": 90,
       "attempts": 2,
-      "reopened_count": 0,
-      "claimed_by": "worker-5",
-      "claimed_at": "2026-12-08T03:21:56Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-019",
