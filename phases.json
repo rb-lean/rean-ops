@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 22,
+  "pending": 37,
   "completed": 17,
   "phases": [
     {
@@ -181,12 +181,10 @@
         "ops-core/verify.sh wilson_theorem exits 0",
         "theorems/wilson_theorem.rb and modules/WilsonTheorem.rb preserve the 1 < p hypothesis and Nat.ModEq statement"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 2,
-      "reopened_count": 0,
-      "claimed_by": "worker-2",
-      "claimed_at": "2026-12-08T17:34:00Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-014",
@@ -216,12 +214,10 @@
         "modules/ translator maps the theorem to a Redblue lemma with the same statement and passes verification",
         "ops-core/verify.sh returns exit code 0 for this component"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-3",
-      "claimed_at": "2026-12-08T16:39:49Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-016",
@@ -282,12 +278,10 @@
         "modules/ translator defines the graph incidence sum and verifies the double-counting identity",
         "ops-core/verify.sh returns exit code 0 for this component"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 1,
-      "reopened_count": 0,
-      "claimed_by": "worker-4",
-      "claimed_at": "2026-12-08T17:40:28Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-020",
@@ -316,10 +310,8 @@
         "modules/EuclideanDivision.rb preserves the uniqueness/residual invariants in its emitted AST",
         "ops-core/verify.sh euclidean_division exits 0"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-5",
-      "claimed_at": "2026-12-08T16:23:41Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-022",
@@ -348,12 +340,10 @@
         "modules/SumOfSquaresFormula.rb reproduces the successor-step polynomial identity",
         "ops-core/verify.sh sum_of_squares_formula exits 0"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-6",
-      "claimed_at": "2026-12-08T17:25:19Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-024",
@@ -414,12 +404,10 @@
         "The convolution is stated with Finset.range and Nat.choose and proven for all naturals",
         "modules/ translator exposes Pascal and binomial coefficient lemmas"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-7",
-      "claimed_at": "2026-12-08T17:36:50Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-028",
@@ -464,12 +452,10 @@
         "modules/ translator points cassini_identity to the correct Fibonacci theorem and module",
         "ops-core/verify.sh --component cassini_identity exits 0"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-8",
-      "claimed_at": "2026-12-08T17:35:55Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-031",
@@ -498,12 +484,10 @@
         "lean/euler_theorem.lean compiles with no sorry/admit and proves Nat.ModEq n (a ^ Nat.totient n) 1 from Nat.Coprime a n",
         "theorems/euler_theorem.rb and modules/EulerTheorem.rb preserve the coprimality hypothesis and the modular exponentiation statement"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-9",
-      "claimed_at": "2026-12-08T15:47:48Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-033",
@@ -548,12 +532,10 @@
         "lean/sqrt_prime_irrational.lean compiles with no sorry/admit and proves the no-solution statement for every Nat.Prime p",
         "theorems/sqrt_prime_irrational.rb and modules/SqrtPrimeIrrational.rb preserve the prime hypothesis and the a*a = p*b*b equation with the coprimality reduction"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-10",
-      "claimed_at": "2026-12-08T15:46:43Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-036",
@@ -566,12 +548,10 @@
         "Uniqueness modulo m*n is stated and proved for coprime moduli",
         "ops-core/verify.sh chinese_remainder_theorem exits 0"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 1,
-      "reopened_count": 0,
-      "claimed_by": "worker-12",
-      "claimed_at": "2026-12-08T12:47:33Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-037",
@@ -600,10 +580,8 @@
         "modules/ translator emits a theorem application for two nonnegative inputs with a = b equality condition",
         "ops-core/verify.sh am_gm_inequality exits 0"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-11",
-      "claimed_at": "2026-12-08T17:18:19Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-039",
@@ -660,12 +638,10 @@
         "lean/quadratic_reciprocity.lean builds without sorry and states the reciprocity equivalence for distinct odd primes",
         "modules/QuadraticReciprocity.rb exposes statement and proof steps that survive JSON AST round-trip"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 1,
-      "reopened_count": 0,
-      "claimed_by": "worker-13",
-      "claimed_at": "2026-12-08T16:24:44Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-043",
@@ -706,10 +682,8 @@
         "lean/intermediate_value.lean compiles with no sorry and proves existence of a root between endpoints of opposite sign",
         "modules/IntermediateValue.rb AST round-trip preserves hypotheses, conclusion, and proof-step annotations"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-15",
-      "claimed_at": "2026-12-08T16:29:01Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-046",
@@ -750,10 +724,8 @@
         "modules/ translator represents the modular congruence faithfully in Redblue output",
         "ops-core/verify.sh fermat_little_theorem returns exit code 0"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-16",
-      "claimed_at": "2026-12-08T17:38:09Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-049",
@@ -780,10 +752,8 @@
         "lean/sum_of_fourth_powers.lean compiles with no sorry/admit and proves the closed form for all n : Nat",
         "theorems/sum_of_fourth_powers.rb AST round-trips through modules/SumOfFourthPowers.rb in tests/run.rb"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-17",
-      "claimed_at": "2026-12-08T16:23:20Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-051",
