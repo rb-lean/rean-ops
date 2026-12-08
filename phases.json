@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 16,
+  "pending": 21,
   "completed": 17,
   "phases": [
     {
@@ -767,6 +767,76 @@
         "lake env lean lean/euler_totient_sum.lean exits with code 0",
         "the statement uses Nat.divisors and Nat.totient and handles n = 1 explicitly",
         "ops-core/verify.sh --component euler_totient_sum passes and modules/euler_totient_sum translator test succeeds"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-050",
+      "component": "sum_of_fourth_powers",
+      "title": "Faulhaber Formula for the Sum of Fourth Powers",
+      "goal": "Statement: for every n : Nat, sum over k in Finset.range (n + 1) of (k : Rat)^4 equals n*(n+1)*(2*n+1)*(3*n^2+3*n-1)/30. Proof strategy in lean/sum_of_fourth_powers.lean: prove by induction on n using Finset.sum_range_succ, expand the successor term, and close each algebraic step with ring and norm_num over Rat; mirror the finite-sum quantifier, fourth-power term, and closed form in modules/SumOfFourthPowers.rb with explicit induction and simplification steps in Redblue prose.",
+      "accept": [
+        "ops-core/verify.sh sum_of_fourth_powers exits 0",
+        "ops-core/verify.sh sum_of_fourth_powers exits 0",
+        "lean/sum_of_fourth_powers.lean compiles with no sorry/admit and proves the closed form for all n : Nat",
+        "theorems/sum_of_fourth_powers.rb AST round-trips through modules/SumOfFourthPowers.rb in tests/run.rb"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-051",
+      "component": "fibonacci_sum_squares",
+      "title": "Sum of Squares of Fibonacci Numbers",
+      "goal": "Statement: for every n : Nat, sum over i in Finset.range n of Nat.fib i ^ 2 equals Nat.fib n * Nat.fib (n + 1). Proof strategy in lean/fibonacci_sum_squares.lean: induct on n, use Finset.sum_range_succ and Nat.fib_add_two to rewrite Nat.fib (n+1) and Nat.fib (n+2), then close the inductive step with ring; mirror the Nat.fib recurrence, squared summand, and product identity in modules/FibonacciSumSquares.rb with the same induction skeleton and English recurrence explanations.",
+      "accept": [
+        "ops-core/verify.sh fibonacci_sum_squares exits 0",
+        "ops-core/verify.sh fibonacci_sum_squares exits 0",
+        "lean/fibonacci_sum_squares.lean compiles with no sorry/admit and states the theorem using Nat.fib",
+        "theorems/fibonacci_sum_squares.rb preserves the range bounds and Nat.fib terms when translated by modules/FibonacciSumSquares.rb"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-052",
+      "component": "freshmans_dream",
+      "title": "Freshman's Dream in Characteristic p",
+      "goal": "Statement: for every prime p and every x y : ZMod p, (x + y)^p equals x^p + y^p. Proof strategy in lean/freshmans_dream.lean: expand (x+y)^p with add_pow, show every intermediate binomial coefficient C(p,k) vanishes in ZMod p for 0 < k < p using Nat.Prime.dvd_choose and ZMod.natCast_zmod_eq_zero_iff_dvd, then eliminate the middle terms with Finset.sum_eq_single; mirror the prime hypothesis, ZMod p carrier, Frobenius-style equality, and vanishing-binomial-coefficient argument in modules/FreshmansDream.rb.",
+      "accept": [
+        "ops-core/verify.sh freshmans_dream exits 0",
+        "ops-core/verify.sh freshmans_dream exits 0",
+        "lean/freshmans_dream.lean compiles with no sorry/admit and proves the equality over ZMod p for all primes p",
+        "theorems/freshmans_dream.rb and modules/FreshmansDream.rb round-trip the prime hypothesis and p-th power expansion structure"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-053",
+      "component": "sophie_germain_identity",
+      "title": "Sophie Germain Factorization Identity",
+      "goal": "Statement: for all a b : Int, a^4 + 4*b^4 equals (a^2 - 2*a*b + 2*b^2) * (a^2 + 2*a*b + 2*b^2). Proof strategy in lean/sophie_germain_identity.lean: normalize the right-hand product by expanding squares, cancel opposite middle terms, and close with ring over Int; mirror both integer factors, the plus-four-b-fourth term, and the algebraic cancellation in modules/SophieGermainIdentity.rb with explicit expansion and simplification prose.",
+      "accept": [
+        "ops-core/verify.sh sophie_germain_identity exits 0",
+        "ops-core/verify.sh sophie_germain_identity exits 0",
+        "lean/sophie_germain_identity.lean compiles with no sorry/admit and proves the identity over Int",
+        "theorems/sophie_germain_identity.rb AST round-trips through modules/SophieGermainIdentity.rb in tests/run.rb"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rean-054",
+      "component": "nesbitt_inequality",
+      "title": "Nesbitt's Inequality",
+      "goal": "Statement: for all a b c : Real with 0 < a, 0 < b, and 0 < c, a/(b+c) + b/(c+a) + c/(a+b) is at least 3/2. Proof strategy in lean/nesbitt_inequality.lean: clear denominators using field_simp under strict positivity, reduce the goal to a nonnegative sum of squares multiplied by positive denominators, and close with nlinarith using sq_nonneg (a-b), sq_nonneg (b-c), and sq_nonneg (c-a); mirror the positivity hypotheses, rational expression, constant 3/2, and sum-of-squares normalization in modules/NesbittInequality.rb.",
+      "accept": [
+        "ops-core/verify.sh nesbitt_inequality exits 0",
+        "ops-core/verify.sh nesbitt_inequality exits 0",
+        "lean/nesbitt_inequality.lean compiles with no sorry/admit and proves the inequality over Real with strict positivity assumptions",
+        "theorems/nesbitt_inequality.rb and modules/NesbittInequality.rb preserve the three positive denominators and the 3/2 bound"
       ],
       "status": "pending",
       "timeout_min": 90
