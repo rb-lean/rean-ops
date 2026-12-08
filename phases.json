@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 17,
+  "pending": 16,
   "completed": 17,
   "phases": [
     {
@@ -318,8 +318,10 @@
         "modules/EuclideanDivision.rb preserves the uniqueness/residual invariants in its emitted AST",
         "ops-core/verify.sh euclidean_division exits 0"
       ],
-      "status": "pending",
-      "timeout_min": 90
+      "status": "in_progress",
+      "timeout_min": 90,
+      "claimed_by": "worker-5",
+      "claimed_at": "2026-12-08T06:11:13Z"
     },
     {
       "id": "rean-022",
