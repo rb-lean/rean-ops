@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 24,
+  "pending": 25,
   "completed": 17,
   "phases": [
     {
@@ -232,12 +232,10 @@
         "modules/ translator emits an equivalent Redblue statement and passes type-checking",
         "ops-core/verify.sh returns exit code 0 for this component"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-3",
-      "claimed_at": "2026-12-08T04:01:30Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-017",
