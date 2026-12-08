@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 26,
+  "pending": 27,
   "completed": 17,
   "phases": [
     {
@@ -688,10 +688,8 @@
         "lean/de_moivre.lean compiles without sorry and states the formula for Complex.cos and Complex.sin",
         "modules/DeMoivre.rb round-trips the complete forall/equality AST with tactic-step explanations"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-15",
-      "claimed_at": "2026-12-08T08:53:17Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-045",
