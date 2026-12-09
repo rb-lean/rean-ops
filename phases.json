@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 21,
+  "pending": 20,
   "completed": 17,
   "phases": [
     {
@@ -784,8 +784,10 @@
         "lean/sum_of_fourth_powers.lean compiles with no sorry/admit and proves the closed form for all n : Nat",
         "theorems/sum_of_fourth_powers.rb AST round-trips through modules/SumOfFourthPowers.rb in tests/run.rb"
       ],
-      "status": "pending",
-      "timeout_min": 90
+      "status": "in_progress",
+      "timeout_min": 90,
+      "claimed_by": "worker-17",
+      "claimed_at": "2026-12-09T02:30:37Z"
     },
     {
       "id": "rean-051",
