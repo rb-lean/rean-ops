@@ -1,6 +1,6 @@
 # rb-lean/rean-ops
 
-Autonomous orchestrator for [`rb-lean/rean`](https://github.com/rb-lean/rean) (Lean 4 <-> Redblue Mathematical Bridge).
+Autonomous orchestrator for [`rb-lean/rean`](https://github.com/rb-lean/rean) (Lean 4 <-> Redblue Mathematical Bridge (PAUSED)).
 
 ## Workflows
 - `.github/workflows/worker.yml`: Up to 18 parallel OpenCode workers (2 reserved CI slots), executing `ops-core/dispatch.sh`.

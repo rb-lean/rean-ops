@@ -2,7 +2,7 @@
   "project": "rb-lean",
   "target": "rb-lean/rean",
   "category": "formal_math",
-  "locked": false,
+  "locked": true,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
   "pending": 19,
   "completed": 18,
