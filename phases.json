@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 28,
+  "pending": 37,
   "completed": 17,
   "phases": [
     {
@@ -149,12 +149,10 @@
         "ops-core/verify.sh am_gm exits 0",
         "theorems/am_gm.rb preserves hypotheses 0 <= a, 0 <= b and the exact inequality when translated by modules/AmGm.rb"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-1",
-      "claimed_at": "2026-12-08T23:23:01Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-012",
@@ -280,12 +278,10 @@
         "modules/ translator defines the graph incidence sum and verifies the double-counting identity",
         "ops-core/verify.sh returns exit code 0 for this component"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 1,
-      "reopened_count": 0,
-      "claimed_by": "worker-4",
-      "claimed_at": "2026-12-08T23:15:49Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-020",
@@ -314,10 +310,8 @@
         "modules/EuclideanDivision.rb preserves the uniqueness/residual invariants in its emitted AST",
         "ops-core/verify.sh euclidean_division exits 0"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-5",
-      "claimed_at": "2026-12-08T23:19:20Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-022",
@@ -346,12 +340,10 @@
         "modules/SumOfSquaresFormula.rb reproduces the successor-step polynomial identity",
         "ops-core/verify.sh sum_of_squares_formula exits 0"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-6",
-      "claimed_at": "2026-12-08T23:06:38Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-024",
@@ -460,12 +452,10 @@
         "modules/ translator points cassini_identity to the correct Fibonacci theorem and module",
         "ops-core/verify.sh --component cassini_identity exits 0"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-13",
-      "claimed_at": "2026-12-08T18:38:45Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-031",
@@ -478,12 +468,10 @@
         "lean/gcd_lcm_product.lean compiles with no sorry/admit and proves the full Nat identity including zero cases",
         "theorems/gcd_lcm_product.rb and modules/GcdLcmProduct.rb round-trip the gcd, lcm, and product terms in tests/run.rb"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-8",
-      "claimed_at": "2026-12-08T18:39:07Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-032",
@@ -496,12 +484,10 @@
         "lean/euler_theorem.lean compiles with no sorry/admit and proves Nat.ModEq n (a ^ Nat.totient n) 1 from Nat.Coprime a n",
         "theorems/euler_theorem.rb and modules/EulerTheorem.rb preserve the coprimality hypothesis and the modular exponentiation statement"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 90,
       "attempts": 0,
-      "reopened_count": 0,
-      "claimed_by": "worker-9",
-      "claimed_at": "2026-12-08T18:39:01Z"
+      "reopened_count": 0
     },
     {
       "id": "rean-033",
@@ -668,10 +654,8 @@
         "lean/lucas_theorem.lean compiles with no sorry and proves the base-p digit product congruence for Nat.choose",
         "modules/LucasTheorem.rb preserves theorem parameters, statement, and tactic explanations through AST round-trip"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-17",
-      "claimed_at": "2026-12-08T18:38:58Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-044",
@@ -754,10 +738,8 @@
         "the statement uses Nat.divisors and Nat.totient and handles n = 1 explicitly",
         "ops-core/verify.sh --component euler_totient_sum passes and modules/euler_totient_sum translator test succeeds"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-16",
-      "claimed_at": "2026-12-08T23:23:17Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-050",
