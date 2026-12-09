@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 21,
+  "pending": 20,
   "completed": 17,
   "phases": [
     {
@@ -676,8 +676,10 @@
         "lean/lucas_theorem.lean compiles with no sorry and proves the base-p digit product congruence for Nat.choose",
         "modules/LucasTheorem.rb preserves theorem parameters, statement, and tactic explanations through AST round-trip"
       ],
-      "status": "pending",
-      "timeout_min": 90
+      "status": "in_progress",
+      "timeout_min": 90,
+      "claimed_by": "worker-15",
+      "claimed_at": "2026-12-09T03:49:04Z"
     },
     {
       "id": "rean-044",
