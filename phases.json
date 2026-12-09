@@ -4,7 +4,7 @@
   "category": "formal_math",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete on main).",
-  "pending": 20,
+  "pending": 21,
   "completed": 17,
   "phases": [
     {
@@ -652,10 +652,8 @@
         "lean/lagrange_four_squares.lean compiles with no sorry and proves forall n : Nat, exists a b c d : Int, n = a^2 + b^2 + c^2 + d^2",
         "modules/LagrangeFourSquares.rb AST round-trip preserves statement and proof-step nodes under tests/run.rb"
       ],
-      "status": "in_progress",
-      "timeout_min": 90,
-      "claimed_by": "worker-17",
-      "claimed_at": "2026-12-09T00:30:18Z"
+      "status": "pending",
+      "timeout_min": 90
     },
     {
       "id": "rean-042",
