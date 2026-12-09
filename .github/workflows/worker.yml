@@ -101,7 +101,7 @@ jobs:
                   json.dump(data, fh, indent=2)
                   fh.write("\n")
 
-          locked = bool(data.get("locked", False))
+          locked = bool(data.get("locked", False)) or pathlib.Path("phases/.stop").exists()
           completed = {p["id"] for p in phases if p.get("status") == "completed"}
           eligible = [
               p["id"] for p in phases
@@ -190,6 +190,16 @@ jobs:
               "bash": "allow",
               "edit": "allow",
               "webfetch": "allow"
+            },
+            "agent": {
+              "reviewer": {
+                "mode": "primary",
+                "permission": {
+                  "edit": "deny",
+                  "write": "deny",
+                  "bash": "deny"
+                }
+              }
             },
             "provider": {
               "opencode": {
@@ -419,8 +429,15 @@ jobs:
             git -C target-repo add -A
             if ! git -C target-repo diff --cached --quiet; then
               git -C target-repo commit -m "feat(rb-lean): worker-${MATRIX_WORKER_ID} delivery [skip ci]"
-              git -C target-repo pull --rebase origin main || true
-              git -C target-repo push origin main || PUSHED_TARGET=false
+              PUSHED_TARGET=false
+              for ptry in 1 2 3 4 5; do
+                git -C target-repo pull --rebase origin main >/dev/null 2>&1 || true
+                if git -C target-repo push origin main >/dev/null 2>&1; then
+                  PUSHED_TARGET=true
+                  break
+                fi
+                sleep 3
+              done
             fi
             rm -f "$HOME/.ssh/target_key" 2>/dev/null || true
           else
@@ -469,7 +486,7 @@ jobs:
             T_NAME=$(jq -r '.target_name // ""' "$OUTCOME_FILE" 2>/dev/null || true)
             C_ID=$(jq -r '.concept_id // ""' "$OUTCOME_FILE" 2>/dev/null || true)
             T_TITLE=$(jq -r '.title // ""' "$OUTCOME_FILE" 2>/dev/null || true)
-            if [ "$OUT_ST" = "completed" ] && [ "$PUSHED_TARGET" = "true" ]; then
+            if [ "$OUT_ST" = "completed" -a "$PUSHED_TARGET" = "true" ] || [ "$OUT_ST" = "skipped_duplicate" ] || [ "$OUT_ST" = "deferred_upstream" ] || [ "$OUT_ST" = "blocked_permanent" ]; then
               git push origin ":refs/heads/wip/${CLAIMED_PHASE}" >/dev/null 2>&1 || true
             fi
             if [ "$OUT_ST" = "completed" ] && [ "$PUSHED_TARGET" = "true" ] && [ "rean" = "pkg" ] && [ -n "$T_NAME" ] && [ -d "rb-pkg/scripts" ]; then
@@ -515,6 +532,8 @@ jobs:
                   p.pop("claimed_at", None)
                   if "attempts" in out:
                       p["attempts"] = out["attempts"]
+                  if "deferred_attempts" in out:
+                      p["deferred_attempts"] = out["deferred_attempts"]
                   if "reopened_count" in out:
                       p["reopened_count"] = out["reopened_count"]
                   if out.get("upstream_issue_number"):
@@ -775,8 +794,15 @@ jobs:
             git -C target-repo add -A
             if ! git -C target-repo diff --cached --quiet; then
               git -C target-repo commit -m "feat(rb-lean): worker-${MATRIX_WORKER_ID} delivery [skip ci]"
-              git -C target-repo pull --rebase origin main || true
-              git -C target-repo push origin main || PUSHED_TARGET=false
+              PUSHED_TARGET=false
+              for ptry in 1 2 3 4 5; do
+                git -C target-repo pull --rebase origin main >/dev/null 2>&1 || true
+                if git -C target-repo push origin main >/dev/null 2>&1; then
+                  PUSHED_TARGET=true
+                  break
+                fi
+                sleep 3
+              done
             fi
             rm -f "$HOME/.ssh/target_key" 2>/dev/null || true
           else
@@ -825,7 +851,7 @@ jobs:
             T_NAME=$(jq -r '.target_name // ""' "$OUTCOME_FILE" 2>/dev/null || true)
             C_ID=$(jq -r '.concept_id // ""' "$OUTCOME_FILE" 2>/dev/null || true)
             T_TITLE=$(jq -r '.title // ""' "$OUTCOME_FILE" 2>/dev/null || true)
-            if [ "$OUT_ST" = "completed" ] && [ "$PUSHED_TARGET" = "true" ]; then
+            if [ "$OUT_ST" = "completed" -a "$PUSHED_TARGET" = "true" ] || [ "$OUT_ST" = "skipped_duplicate" ] || [ "$OUT_ST" = "deferred_upstream" ] || [ "$OUT_ST" = "blocked_permanent" ]; then
               git push origin ":refs/heads/wip/${CLAIMED_PHASE}" >/dev/null 2>&1 || true
             fi
             if [ "$OUT_ST" = "completed" ] && [ "$PUSHED_TARGET" = "true" ] && [ "rean" = "pkg" ] && [ -n "$T_NAME" ] && [ -d "rb-pkg/scripts" ]; then
@@ -871,6 +897,8 @@ jobs:
                   p.pop("claimed_at", None)
                   if "attempts" in out:
                       p["attempts"] = out["attempts"]
+                  if "deferred_attempts" in out:
+                      p["deferred_attempts"] = out["deferred_attempts"]
                   if "reopened_count" in out:
                       p["reopened_count"] = out["reopened_count"]
                   if out.get("upstream_issue_number"):
@@ -1131,8 +1159,15 @@ jobs:
             git -C target-repo add -A
             if ! git -C target-repo diff --cached --quiet; then
               git -C target-repo commit -m "feat(rb-lean): worker-${MATRIX_WORKER_ID} delivery [skip ci]"
-              git -C target-repo pull --rebase origin main || true
-              git -C target-repo push origin main || PUSHED_TARGET=false
+              PUSHED_TARGET=false
+              for ptry in 1 2 3 4 5; do
+                git -C target-repo pull --rebase origin main >/dev/null 2>&1 || true
+                if git -C target-repo push origin main >/dev/null 2>&1; then
+                  PUSHED_TARGET=true
+                  break
+                fi
+                sleep 3
+              done
             fi
             rm -f "$HOME/.ssh/target_key" 2>/dev/null || true
           else
@@ -1181,7 +1216,7 @@ jobs:
             T_NAME=$(jq -r '.target_name // ""' "$OUTCOME_FILE" 2>/dev/null || true)
             C_ID=$(jq -r '.concept_id // ""' "$OUTCOME_FILE" 2>/dev/null || true)
             T_TITLE=$(jq -r '.title // ""' "$OUTCOME_FILE" 2>/dev/null || true)
-            if [ "$OUT_ST" = "completed" ] && [ "$PUSHED_TARGET" = "true" ]; then
+            if [ "$OUT_ST" = "completed" -a "$PUSHED_TARGET" = "true" ] || [ "$OUT_ST" = "skipped_duplicate" ] || [ "$OUT_ST" = "deferred_upstream" ] || [ "$OUT_ST" = "blocked_permanent" ]; then
               git push origin ":refs/heads/wip/${CLAIMED_PHASE}" >/dev/null 2>&1 || true
             fi
             if [ "$OUT_ST" = "completed" ] && [ "$PUSHED_TARGET" = "true" ] && [ "rean" = "pkg" ] && [ -n "$T_NAME" ] && [ -d "rb-pkg/scripts" ]; then
@@ -1227,6 +1262,8 @@ jobs:
                   p.pop("claimed_at", None)
                   if "attempts" in out:
                       p["attempts"] = out["attempts"]
+                  if "deferred_attempts" in out:
+                      p["deferred_attempts"] = out["deferred_attempts"]
                   if "reopened_count" in out:
                       p["reopened_count"] = out["reopened_count"]
                   if out.get("upstream_issue_number"):
@@ -1487,8 +1524,15 @@ jobs:
             git -C target-repo add -A
             if ! git -C target-repo diff --cached --quiet; then
               git -C target-repo commit -m "feat(rb-lean): worker-${MATRIX_WORKER_ID} delivery [skip ci]"
-              git -C target-repo pull --rebase origin main || true
-              git -C target-repo push origin main || PUSHED_TARGET=false
+              PUSHED_TARGET=false
+              for ptry in 1 2 3 4 5; do
+                git -C target-repo pull --rebase origin main >/dev/null 2>&1 || true
+                if git -C target-repo push origin main >/dev/null 2>&1; then
+                  PUSHED_TARGET=true
+                  break
+                fi
+                sleep 3
+              done
             fi
             rm -f "$HOME/.ssh/target_key" 2>/dev/null || true
           else
@@ -1537,7 +1581,7 @@ jobs:
             T_NAME=$(jq -r '.target_name // ""' "$OUTCOME_FILE" 2>/dev/null || true)
             C_ID=$(jq -r '.concept_id // ""' "$OUTCOME_FILE" 2>/dev/null || true)
             T_TITLE=$(jq -r '.title // ""' "$OUTCOME_FILE" 2>/dev/null || true)
-            if [ "$OUT_ST" = "completed" ] && [ "$PUSHED_TARGET" = "true" ]; then
+            if [ "$OUT_ST" = "completed" -a "$PUSHED_TARGET" = "true" ] || [ "$OUT_ST" = "skipped_duplicate" ] || [ "$OUT_ST" = "deferred_upstream" ] || [ "$OUT_ST" = "blocked_permanent" ]; then
               git push origin ":refs/heads/wip/${CLAIMED_PHASE}" >/dev/null 2>&1 || true
             fi
             if [ "$OUT_ST" = "completed" ] && [ "$PUSHED_TARGET" = "true" ] && [ "rean" = "pkg" ] && [ -n "$T_NAME" ] && [ -d "rb-pkg/scripts" ]; then
@@ -1583,6 +1627,8 @@ jobs:
                   p.pop("claimed_at", None)
                   if "attempts" in out:
                       p["attempts"] = out["attempts"]
+                  if "deferred_attempts" in out:
+                      p["deferred_attempts"] = out["deferred_attempts"]
                   if "reopened_count" in out:
                       p["reopened_count"] = out["reopened_count"]
                   if out.get("upstream_issue_number"):
@@ -1843,8 +1889,15 @@ jobs:
             git -C target-repo add -A
             if ! git -C target-repo diff --cached --quiet; then
               git -C target-repo commit -m "feat(rb-lean): worker-${MATRIX_WORKER_ID} delivery [skip ci]"
-              git -C target-repo pull --rebase origin main || true
-              git -C target-repo push origin main || PUSHED_TARGET=false
+              PUSHED_TARGET=false
+              for ptry in 1 2 3 4 5; do
+                git -C target-repo pull --rebase origin main >/dev/null 2>&1 || true
+                if git -C target-repo push origin main >/dev/null 2>&1; then
+                  PUSHED_TARGET=true
+                  break
+                fi
+                sleep 3
+              done
             fi
             rm -f "$HOME/.ssh/target_key" 2>/dev/null || true
           else
@@ -1893,7 +1946,7 @@ jobs:
             T_NAME=$(jq -r '.target_name // ""' "$OUTCOME_FILE" 2>/dev/null || true)
             C_ID=$(jq -r '.concept_id // ""' "$OUTCOME_FILE" 2>/dev/null || true)
             T_TITLE=$(jq -r '.title // ""' "$OUTCOME_FILE" 2>/dev/null || true)
-            if [ "$OUT_ST" = "completed" ] && [ "$PUSHED_TARGET" = "true" ]; then
+            if [ "$OUT_ST" = "completed" -a "$PUSHED_TARGET" = "true" ] || [ "$OUT_ST" = "skipped_duplicate" ] || [ "$OUT_ST" = "deferred_upstream" ] || [ "$OUT_ST" = "blocked_permanent" ]; then
               git push origin ":refs/heads/wip/${CLAIMED_PHASE}" >/dev/null 2>&1 || true
             fi
             if [ "$OUT_ST" = "completed" ] && [ "$PUSHED_TARGET" = "true" ] && [ "rean" = "pkg" ] && [ -n "$T_NAME" ] && [ -d "rb-pkg/scripts" ]; then
@@ -1939,6 +1992,8 @@ jobs:
                   p.pop("claimed_at", None)
                   if "attempts" in out:
                       p["attempts"] = out["attempts"]
+                  if "deferred_attempts" in out:
+                      p["deferred_attempts"] = out["deferred_attempts"]
                   if "reopened_count" in out:
                       p["reopened_count"] = out["reopened_count"]
                   if out.get("upstream_issue_number"):
@@ -2199,8 +2254,15 @@ jobs:
             git -C target-repo add -A
             if ! git -C target-repo diff --cached --quiet; then
               git -C target-repo commit -m "feat(rb-lean): worker-${MATRIX_WORKER_ID} delivery [skip ci]"
-              git -C target-repo pull --rebase origin main || true
-              git -C target-repo push origin main || PUSHED_TARGET=false
+              PUSHED_TARGET=false
+              for ptry in 1 2 3 4 5; do
+                git -C target-repo pull --rebase origin main >/dev/null 2>&1 || true
+                if git -C target-repo push origin main >/dev/null 2>&1; then
+                  PUSHED_TARGET=true
+                  break
+                fi
+                sleep 3
+              done
             fi
             rm -f "$HOME/.ssh/target_key" 2>/dev/null || true
           else
@@ -2249,7 +2311,7 @@ jobs:
             T_NAME=$(jq -r '.target_name // ""' "$OUTCOME_FILE" 2>/dev/null || true)
             C_ID=$(jq -r '.concept_id // ""' "$OUTCOME_FILE" 2>/dev/null || true)
             T_TITLE=$(jq -r '.title // ""' "$OUTCOME_FILE" 2>/dev/null || true)
-            if [ "$OUT_ST" = "completed" ] && [ "$PUSHED_TARGET" = "true" ]; then
+            if [ "$OUT_ST" = "completed" -a "$PUSHED_TARGET" = "true" ] || [ "$OUT_ST" = "skipped_duplicate" ] || [ "$OUT_ST" = "deferred_upstream" ] || [ "$OUT_ST" = "blocked_permanent" ]; then
               git push origin ":refs/heads/wip/${CLAIMED_PHASE}" >/dev/null 2>&1 || true
             fi
             if [ "$OUT_ST" = "completed" ] && [ "$PUSHED_TARGET" = "true" ] && [ "rean" = "pkg" ] && [ -n "$T_NAME" ] && [ -d "rb-pkg/scripts" ]; then
@@ -2295,6 +2357,8 @@ jobs:
                   p.pop("claimed_at", None)
                   if "attempts" in out:
                       p["attempts"] = out["attempts"]
+                  if "deferred_attempts" in out:
+                      p["deferred_attempts"] = out["deferred_attempts"]
                   if "reopened_count" in out:
                       p["reopened_count"] = out["reopened_count"]
                   if out.get("upstream_issue_number"):
@@ -2555,8 +2619,15 @@ jobs:
             git -C target-repo add -A
             if ! git -C target-repo diff --cached --quiet; then
               git -C target-repo commit -m "feat(rb-lean): worker-${MATRIX_WORKER_ID} delivery [skip ci]"
-              git -C target-repo pull --rebase origin main || true
-              git -C target-repo push origin main || PUSHED_TARGET=false
+              PUSHED_TARGET=false
+              for ptry in 1 2 3 4 5; do
+                git -C target-repo pull --rebase origin main >/dev/null 2>&1 || true
+                if git -C target-repo push origin main >/dev/null 2>&1; then
+                  PUSHED_TARGET=true
+                  break
+                fi
+                sleep 3
+              done
             fi
             rm -f "$HOME/.ssh/target_key" 2>/dev/null || true
           else
@@ -2605,7 +2676,7 @@ jobs:
             T_NAME=$(jq -r '.target_name // ""' "$OUTCOME_FILE" 2>/dev/null || true)
             C_ID=$(jq -r '.concept_id // ""' "$OUTCOME_FILE" 2>/dev/null || true)
             T_TITLE=$(jq -r '.title // ""' "$OUTCOME_FILE" 2>/dev/null || true)
-            if [ "$OUT_ST" = "completed" ] && [ "$PUSHED_TARGET" = "true" ]; then
+            if [ "$OUT_ST" = "completed" -a "$PUSHED_TARGET" = "true" ] || [ "$OUT_ST" = "skipped_duplicate" ] || [ "$OUT_ST" = "deferred_upstream" ] || [ "$OUT_ST" = "blocked_permanent" ]; then
               git push origin ":refs/heads/wip/${CLAIMED_PHASE}" >/dev/null 2>&1 || true
             fi
             if [ "$OUT_ST" = "completed" ] && [ "$PUSHED_TARGET" = "true" ] && [ "rean" = "pkg" ] && [ -n "$T_NAME" ] && [ -d "rb-pkg/scripts" ]; then
@@ -2651,6 +2722,8 @@ jobs:
                   p.pop("claimed_at", None)
                   if "attempts" in out:
                       p["attempts"] = out["attempts"]
+                  if "deferred_attempts" in out:
+                      p["deferred_attempts"] = out["deferred_attempts"]
                   if "reopened_count" in out:
                       p["reopened_count"] = out["reopened_count"]
                   if out.get("upstream_issue_number"):
@@ -2911,8 +2984,15 @@ jobs:
             git -C target-repo add -A
             if ! git -C target-repo diff --cached --quiet; then
               git -C target-repo commit -m "feat(rb-lean): worker-${MATRIX_WORKER_ID} delivery [skip ci]"
-              git -C target-repo pull --rebase origin main || true
-              git -C target-repo push origin main || PUSHED_TARGET=false
+              PUSHED_TARGET=false
+              for ptry in 1 2 3 4 5; do
+                git -C target-repo pull --rebase origin main >/dev/null 2>&1 || true
+                if git -C target-repo push origin main >/dev/null 2>&1; then
+                  PUSHED_TARGET=true
+                  break
+                fi
+                sleep 3
+              done
             fi
             rm -f "$HOME/.ssh/target_key" 2>/dev/null || true
           else
@@ -2961,7 +3041,7 @@ jobs:
             T_NAME=$(jq -r '.target_name // ""' "$OUTCOME_FILE" 2>/dev/null || true)
             C_ID=$(jq -r '.concept_id // ""' "$OUTCOME_FILE" 2>/dev/null || true)
             T_TITLE=$(jq -r '.title // ""' "$OUTCOME_FILE" 2>/dev/null || true)
-            if [ "$OUT_ST" = "completed" ] && [ "$PUSHED_TARGET" = "true" ]; then
+            if [ "$OUT_ST" = "completed" -a "$PUSHED_TARGET" = "true" ] || [ "$OUT_ST" = "skipped_duplicate" ] || [ "$OUT_ST" = "deferred_upstream" ] || [ "$OUT_ST" = "blocked_permanent" ]; then
               git push origin ":refs/heads/wip/${CLAIMED_PHASE}" >/dev/null 2>&1 || true
             fi
             if [ "$OUT_ST" = "completed" ] && [ "$PUSHED_TARGET" = "true" ] && [ "rean" = "pkg" ] && [ -n "$T_NAME" ] && [ -d "rb-pkg/scripts" ]; then
@@ -3007,6 +3087,8 @@ jobs:
                   p.pop("claimed_at", None)
                   if "attempts" in out:
                       p["attempts"] = out["attempts"]
+                  if "deferred_attempts" in out:
+                      p["deferred_attempts"] = out["deferred_attempts"]
                   if "reopened_count" in out:
                       p["reopened_count"] = out["reopened_count"]
                   if out.get("upstream_issue_number"):
