@@ -177,9 +177,14 @@ run_agent() {
     # and retry the SAME model, because capacity lives in the key, not in
     # another model name. The old loop only moved to the next model, so a
     # spent key took the whole phase down with it.
-    local model_queue rotations turn_start turn_budget
+    local model_queue rotations turn_start turn_budget quota_seen
+    if [ "${RBOPS_JITTER_DONE:-0}" -eq 0 ]; then
+        RBOPS_JITTER_DONE=1
+        sleep $(( (RANDOM % 25) + 5 ))
+    fi
     model_queue="$(echo "$models" | tr ',' ' ')"
     rotations=0
+    quota_seen=0
     turn_budget="${RBOPS_TURN_BUDGET:-5400}"
     turn_start=$(date +%s)
     while [ -n "$(echo "$model_queue" | tr -d ' ')" ]; do
@@ -299,9 +304,9 @@ ${eff_msg}"
         fi
 
         if [ "$quota_aborted" -eq 1 ] || tail -c "+$((pre + 1))" "$logfile" 2>/dev/null | grep -qiE             '(Free usage limit reached|free usage limit|balance is empty|insufficient quota|quota exceeded|429 Too Many Requests|rate limit exceeded)'; then
-            [ -z "$pfile" ] || rm -f "$pfile"
             QUOTA_HIT=1
-            log "quota/rate limit hit on $m; terminating turn immediately to checkpoint WIP and respawn on a fresh VM (skipping key/model fallback)."
+            [ -z "$pfile" ] || rm -f "$pfile"
+            log "quota/rate limit hit on $m; terminating turn immediately to checkpoint WIP and respawn on a fresh VM (skipping model fallback)."
             return 1
         fi
 
@@ -315,7 +320,12 @@ ${eff_msg}"
     done
 
     [ -z "$pfile" ] || rm -f "$pfile"
-    log "ERROR: all models in chain exhausted."
+    if [ "$quota_seen" -eq 1 ]; then
+        QUOTA_HIT=1
+        log "quota/rate limit hit across all models in chain; checkpointing WIP to respawn on a fresh VM."
+    else
+        log "ERROR: all models in chain exhausted."
+    fi
     return 1
 }
 
@@ -750,7 +760,7 @@ if sim_cands:
 if track == "pkg":
     print(f'''Implement pure-Redblue package '{target}' ({pid}): {title}.
 Goal: {goal}
-{sim_block}Layout in current repo (use canonical `.rbl` for new files; `.rb` remains supported for existing packages):
+{sim_block}Layout in current repo (STRICTLY use `.rbl` for ALL new Redblue files; NEVER create new `.rb` files):
 - packages/{target}/package.json (name, version, description, author, license, main)
 - packages/{target}/rb.toml ([package] name, version, description, license, concept_id = '{phase.get("concept_id", "")}')
 - packages/{target}/README.md
@@ -767,7 +777,7 @@ Rules:
 elif track == "app":
     print(f'''Implement Redblue application '{target}' ({pid}): {title}.
 Goal: {goal}
-Layout in current repo (use canonical `.rbl` for new files; `.rb` remains supported for existing apps):
+Layout in current repo (STRICTLY use `.rbl` for ALL new Redblue files; NEVER create new `.rb` files):
 - apps/{target}/package.json or rb.toml
 - apps/{target}/README.md
 - apps/{target}/src/{target}.rbl (plus helper modules)
@@ -805,8 +815,9 @@ Tier Guidelines:
 - Tier 1 phases live in `sim/src/` and `sim/tests/` written in pure Redblue and executed via `rb test` / `rb run`.
 - Tier 2 phases implement Layer {layer} in `kernel/`, `fs/`, `userland/`, `desktop/`, `Makefile`, and `tests/headless_qemu/` with headless QEMU serial assertions (`qemu-system-x86_64 -cdrom rbos.iso -serial stdio -display none -no-reboot`).
 Rules:
-1. No stubs, placeholders, or fake assertions.
-2. If blocked by missing compiler/runtime capability needed for Tier 2, document `[BLOCKED_BY_CORE]` in docs/OUT_OF_SCOPE_FINDINGS_LEDGER.md with a minimal reproduction.''')
+1. STRICTLY use `.rbl` for ALL newly created Redblue source, module, and test files (`sim/src/*.rbl`, `sim/modules/*.rbl`, `sim/tests/*.rbl`). NEVER create new `.rb` files.
+2. No stubs, placeholders, or fake assertions.
+3. If blocked by missing compiler/runtime capability needed for Tier 2, document `[BLOCKED_BY_CORE]` in docs/OUT_OF_SCOPE_FINDINGS_LEDGER.md with a minimal reproduction.''')
 else:
     print(f'''Implement verified Lean 4 + Redblue component '{target}' ({pid}): {title}.
 Goal: {goal}
